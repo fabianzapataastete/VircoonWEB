@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<defs><linearGradient id="g3" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0b3041"/><stop offset="1" stop-color="#123f51"/></linearGradient></defs>
+<rect width="800" height="500" fill="url(#g3)"/><circle cx="705" cy="405" r="215" fill="#24c7b1" opacity=".16"/><circle cx="740" cy="70" r="80" fill="#64ead8" opacity=".18"/>
+<text x="76" y="96" font-family="Arial" font-size="20" font-weight="700" fill="#64ead8" letter-spacing="3">KIT MÁSTER · VIRCOON</text>
+<text x="76" y="188" font-family="Arial" font-size="72" font-weight="900" fill="white">5 PROMPTS</text>
+<text x="76" y="252" font-family="Arial" font-size="44" font-weight="800" fill="white">de IA para RRHH</text>
+<text x="76" y="306" font-family="Arial" font-size="44" font-weight="800" fill="white">y Administración</text>
+<rect x="76" y="350" width="230" height="52" rx="26" fill="#24c7b1"/><text x="191" y="383" text-anchor="middle" font-family="Arial" font-size="16" font-weight="800" fill="#0b3041" letter-spacing="0.3">LISTOS PARA USAR</text>
+</svg>
