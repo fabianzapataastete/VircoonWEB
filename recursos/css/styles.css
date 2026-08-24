@@ -558,62 +558,117 @@ img { max-width: 100%; display: block; }
     line-height: 1.15;
   }
 }
+/* Header alineado con el sitio principal Vircoon */
+.site-header,
+.site-header a,
+.site-header button {
+  font-family: Arial, Helvetica, sans-serif;
+}
 
+/* Header usa la misma fuente y proporciones del sitio principal */
+.site-header {
+  height: 108px;
+  min-height: 108px;
+  background: rgba(255, 255, 255, .86);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid #dce7ea;
+  box-shadow: 0 10px 30px rgba(6, 40, 58, .06);
+}
 
-/* Navegaci&oacute;n principal */
+.site-header__inner {
+  width: 100%;
+  min-height: 108px;
+  padding: 0 clamp(24px, 5vw, 76px);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.site-header__brand {
+  display: block;
+  flex: 0 0 auto;
+  width: 198px;
+  height: 94px;
+  overflow: visible;
+}
+
+.site-header__logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.site-header__divider,
+.site-header__context {
+  display: none;
+}
+
 .site-header__nav {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 24px;
   margin-left: auto;
   color: var(--ink);
-  font-size: .86rem;
-  font-weight: 800;
+  font-size: 13px;
+  font-weight: 700;
   white-space: nowrap;
 }
+
 .site-header__nav a {
   position: relative;
   color: inherit;
   text-decoration: none;
-  padding: 34px 0;
 }
-.site-header__nav a.active::after {
+
+.site-header__nav > a:not(.nav-cta):not(.nav-lms) {
+  padding: 38px 0;
+}
+
+.site-header__nav > a.active::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 25px;
+  bottom: 27px;
   height: 2px;
-  background: var(--aqua);
+  background: #24e6d3;
 }
+
 .site-header__nav .nav-lms {
-  padding: 10px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
   border: 1px solid rgba(36, 230, 211, .55);
   border-radius: 999px;
   background: rgba(36, 230, 211, .12);
   color: #078b83;
   font-weight: 900;
+  box-shadow: 0 10px 24px rgba(36, 230, 211, .12);
+  transition: .2s;
 }
-@media (max-width: 1100px) {
-  .site-header__inner { flex-wrap: wrap; padding: 10px 0 14px; }
-  .site-header__nav { width: 100%; justify-content: center; gap: 18px; font-size: .8rem; }
-  .site-header__nav a { padding: 8px 0; }
-  .site-header__nav a.active::after { bottom: 0; }
-}
-@media (max-width: 680px) {
-  .site-header__nav { overflow-x: auto; justify-content: flex-start; padding-bottom: 4px; }
-  .site-header__nav .nav-lms { display: none; }
+
+.site-header__nav .nav-lms:hover {
+  background: #24e6d3;
+  color: var(--ink);
+  transform: translateY(-1px);
 }
 
 .site-header__nav .nav-cta {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 18px;
+  justify-content: center;
+  gap: 14px;
+  padding: 14px 20px;
   border-radius: 4px;
   background: var(--ink);
   color: #fff;
-  box-shadow: 0 14px 28px rgba(3, 33, 48, .16);
+  font-weight: 800;
+  box-shadow: none;
 }
 
 .site-header__nav .button-icon {
@@ -621,6 +676,77 @@ img { max-width: 100%; display: block; }
   place-items: center;
   width: 24px;
   height: 24px;
+  flex: 0 0 24px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, .16);
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+  font-size: 15px;
+  line-height: 1;
+  font-weight: 900;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 1100px) {
+  .site-header {
+    height: auto;
+    min-height: 108px;
+  }
+
+  .site-header__inner {
+    flex-wrap: wrap;
+    padding-top: 8px;
+    padding-bottom: 14px;
+  }
+
+  .site-header__nav {
+    width: 100%;
+    justify-content: center;
+    gap: 18px;
+    font-size: 13px;
+  }
+
+  .site-header__nav > a:not(.nav-cta):not(.nav-lms) {
+    padding: 10px 0;
+  }
+
+  .site-header__nav > a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 27px;
+  height: 2px;
+  background: #24e6d3;
+}
+
+@media (max-width: 760px) {
+  .site-header__inner {
+    width: 100%;
+    min-height: 94px;
+    padding: 0 24px 12px;
+    gap: 12px;
+  }
+
+  .site-header__brand {
+    width: 170px;
+    height: 82px;
+  }
+
+  .site-header__nav {
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding-bottom: 4px;
+  }
+
+  .site-header__nav .nav-lms {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .site-header__brand {
+    width: 154px;
+    height: 74px;
+  }
 }
