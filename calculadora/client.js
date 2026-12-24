@@ -12,6 +12,11 @@ function clearDraft(){clearTimeout(timer);sequence++;$("configuration").reset();
 function showGate(){ready=false;client=null;clearDraft();for(const id of ["clientName","clientEmail","clientInitials"])$(id).textContent="";$("leadForm").reset();$("calculator").hidden=true;$("gate").hidden=false;}
 function showCalculator(info){if(!info?.id)throw new Error("No se pudo identificar la sesión. Actualiza la página.");client=info;clearDraft();$("clientName").textContent="Hola, "+info.first_name+" "+info.last_name;$("clientEmail").textContent=info.email;$("clientInitials").textContent=(Array.from(info.first_name||"")[0]||"")+(Array.from(info.last_name||"")[0]||"");ready=true;$("gate").hidden=true;$("calculator").hidden=false;syncDevelopment();refresh();}
 function sessionError(e){if(e.status===401||e.status===409)showGate();status(e.message,true);}
+const developmentDescriptions={
+  htmlImage:{title:"HTML - Imagen",description:"Diseño con una interfaz moderna, colores y tipografía de la marca del cliente, imágenes y audio para reforzar el aprendizaje."},
+  htmlVideo:{title:"HTML - Video e imagen",description:"Diseño con una interfaz moderna, colores y tipografía de la marca del cliente, videos, imágenes y audio para reforzar el aprendizaje."},
+  office:{title:"Ofimática - Otros",description:"Creación de un curso como simulador real de herramientas como Excel, PowerPoint, Teams, Power BI, entre otras."}
+};
 function syncDevelopment(){
   const tasks=$("format").value==="tasks",select=$("development");
   for(const opt of select.options){const allowed=tasks?opt.value==="office":opt.value!=="office";opt.disabled=!allowed;opt.hidden=!allowed;}
@@ -19,6 +24,10 @@ function syncDevelopment(){
   else if(!["htmlImage","htmlVideo"].includes(select.value))select.value="htmlImage";
   select.disabled=tasks;
   $("developmentHint").textContent=tasks?"Las tareas corresponden a Ofimática - Otros.":"Selecciona una de las dos modalidades HTML.";
+  const detail=developmentDescriptions[select.value];
+  $("developmentDescriptionTitle").textContent=detail.title;$("developmentDescription").textContent=detail.description;
+  $("pagesLabel").textContent=tasks?"Páginas de guion estimadas":"Páginas equivalentes";
+  $("durationReference").textContent=tasks?"Referencia: 60 tareas de ofimática (por ejemplo, Excel básico) equivalen a unos 100 minutos de curso.":"Referencia: una hora de contenido HTML (60 minutos) equivale aproximadamente a 24 páginas o 96 slides.";
 }
 function inputs(){return {...Object.fromEntries([...$("configuration").querySelectorAll("input,select")].map(el=>[el.id,el.value])),clientId:client?.id};}
 function render(d){
@@ -33,7 +42,7 @@ function render(d){
   }
   const counts=$("moduleCounts");counts.replaceChildren();counts.hidden=!d.modules;
   if(d.modules)for(const x of [d.modules+" SCORM",d.modules*2+" actividades",d.modules+" evaluaciones",d.modules+" resúmenes"]){const chip=document.createElement("span");chip.className="chip";chip.textContent=x;counts.append(chip);}
-  $("printInfo").textContent="Fecha: "+new Date().toLocaleDateString("es-CL")+" · "+dec(d.inputs.quantity)+" "+$("format").selectedOptions[0].textContent+" · "+dec(d.pages)+" páginas · "+dec(d.minutes)+" minutos · "+d.modules+" módulos SENCE";
+  $("printInfo").textContent="Fecha: "+new Date().toLocaleDateString("es-CL")+" · "+dec(d.inputs.quantity)+" "+$("format").selectedOptions[0].textContent+" · "+dec(d.pages)+(d.inputs.format==="tasks"?" páginas de guion · ":" páginas · ")+dec(d.minutes)+" minutos · "+d.modules+" módulos SENCE";
   $("print").disabled=!d.net;
 }
 async function refresh(){

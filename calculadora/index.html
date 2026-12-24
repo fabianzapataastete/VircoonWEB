@@ -59,14 +59,16 @@ details.panel{padding:0}summary{cursor:pointer;font-weight:680;list-style:none;p
           <div class="field"><label for="format">Formato del contenido</label><select id="format"><option value="slides">Slides (diapositivas)</option><option value="pages">Páginas</option><option value="tasks" selected>Tareas</option></select></div>
           <div class="field"><label for="quantity">Cantidad</label><input type="number" id="quantity" min="0" step="1" value="0" inputmode="numeric"></div>
         </div>
-        <div class="conversion"><div class="metric"><span>Páginas equivalentes</span><strong id="pages">0</strong></div><div class="metric"><span>Minutos estimados</span><strong id="minutes">0</strong></div></div>
+        <div class="conversion"><div class="metric"><span id="pagesLabel">Páginas de guion estimadas</span><strong id="pages">0</strong></div><div class="metric"><span>Minutos estimados</span><strong id="minutes">0</strong></div></div>
+        <p id="durationReference" class="duration-reference">Referencia: 60 tareas de ofimática (por ejemplo, Excel básico) equivalen a unos 100 minutos de curso.</p>
       </section>
       <section class="panel">
         <div class="section-head"><div class="section-icon" aria-hidden="true">✦</div><div><h2>Producción del contenido</h2><p>Elige el tipo de guion, voz y desarrollo audiovisual.</p></div></div>
         <div class="fields">
           <div class="field wide"><label for="script">Guion y preparación de contenidos</label><select id="script"><option value="matrix">Guion matriz y guion de locución</option><option value="style">Corrección de estilo y guion de locución</option></select></div>
           <div class="field"><label for="voice">Locución</label><select id="voice"><option value="professional">Locución profesional</option><option value="neural" selected>Locución neuronal</option><option value="none">Sin locución</option></select></div>
-          <div class="field"><label for="development">Tipo de desarrollo</label><select id="development" disabled><option value="htmlImage" hidden disabled>HTML - Imagen</option><option value="htmlVideo" hidden disabled>HTML - Video e imagen</option><option value="office" selected>Ofimática - Otros</option></select><small id="developmentHint" style="color:var(--muted)">Las tareas corresponden a Ofimática - Otros.</small></div>
+          <div class="field"><label for="development">Tipo de desarrollo</label><select id="development" aria-describedby="developmentHint developmentDescription" disabled><option value="htmlImage" hidden disabled>HTML - Imagen</option><option value="htmlVideo" hidden disabled>HTML - Video e imagen</option><option value="office" selected>Ofimática - Otros</option></select><small id="developmentHint" class="development-hint">Las tareas corresponden a Ofimática - Otros.</small></div>
+          <div class="development-description wide"><strong id="developmentDescriptionTitle">Ofimática - Otros</strong><p id="developmentDescription">Creación de un curso como simulador real de herramientas como Excel, PowerPoint, Teams, Power BI, entre otras.</p></div>
         </div>
       </section>
       <section class="panel">

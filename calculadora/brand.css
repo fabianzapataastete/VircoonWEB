@@ -85,3 +85,10 @@ input:focus,select:focus,.admin-body input:focus{outline:2px solid #24e6d3;outli
 .client-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.client-actions .reset{font-size:13px;padding:10px 14px;cursor:pointer}.client-actions .new-quote{background:var(--ink);color:#fff;border-color:var(--ink)}.client-actions .new-quote:hover{background:var(--navy2)}.client-actions button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:600px){.client-session{padding:12px;gap:13px}.client-profile{width:100%}.client-actions{width:100%}.client-actions .reset{flex:1 1 auto;padding:9px 10px}}
 @media print{.client-session{display:none!important}}
+
+/* Descripción contextual del desarrollo y referencia de duración */
+.development-hint{color:var(--muted);font-size:12px;line-height:1.4}
+.development-description{border:1px solid #d0e7e9;border-left:3px solid #087f77;background:var(--ice);border-radius:6px;padding:13px 15px;margin-top:2px}
+.development-description strong{color:var(--ink);font-size:13px;display:block;margin-bottom:5px}
+.development-description p{color:#315461;font-size:13px;line-height:1.55;margin:0}
+.duration-reference{color:#627581;font-size:12px;line-height:1.5;margin:10px 1px 0}

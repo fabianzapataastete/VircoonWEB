@@ -30,11 +30,16 @@ const num=n=>new Intl.NumberFormat("es-CL",{maximumFractionDigits:6}).format(n);
 const originalLines=q=>Array.isArray(q.lines)?q.lines:[];
 const unitPrice=line=>line.qty!=null&&Number(line.qty)>0?Number(line.amount)/Number(line.qty):null;
 function resourceLabel(q,key){return originalLines(q).find(line=>line.key===key)?.label||data.resources[key]?.name||key||"Sin información";}
-function quoteInputs(q){const i=q.inputs||{};return [
+function quoteMetrics(q){
+  const i=q.inputs||{},legacyPages=i.quantity==null?null:i.quantity/(i.format==="slides"?4:1);
+  // Los registros históricos sin métricas guardadas usaban 0,4 páginas/minuto para todos los formatos.
+  return {pages:i.estimated_pages??legacyPages,minutes:i.estimated_minutes??(legacyPages==null?null:legacyPages/0.4),version:i.calculation_version??1};
+}
+function quoteInputs(q){const i=q.inputs||{},m=quoteMetrics(q);return [
   ["Formato",formats[i.format]||i.format||"Sin información"],["Cantidad original",i.quantity==null?"—":num(i.quantity)],
   ["Tipo de desarrollo",resourceLabel(q,i.development)],["Guion",resourceLabel(q,i.script)],["Locución",resourceLabel(q,i.voice)],
-  ["Módulos",i.modules==null?"—":num(i.modules)],["Páginas equivalentes",i.quantity==null?"—":num(i.quantity/(i.format==="slides"?4:1))],
-  ["Minutos estimados",i.quantity==null?"—":num(i.quantity/(i.format==="slides"?4:1)/0.4)],
+  ["Módulos",i.modules==null?"—":num(i.modules)],[i.format==="tasks"?"Páginas de guion estimadas":"Páginas equivalentes",m.pages==null?"—":num(m.pages)],
+  ["Minutos estimados",m.minutes==null?"—":num(m.minutes)],
   ...["diagnostic","finalExam","glossary","summary","infographic"].map(k=>[resourceLabel(q,k),i[k]==null?"—":num(i[k])]),
   ["Honorarios de experto",i.expert==null?"—":money(i.expert)],["Otros costos",i.other==null?"—":money(i.other)]
 ];}
@@ -54,8 +59,8 @@ $("closeDetail").onclick=()=>$("quoteDetail").close();
 $("printDetail").onclick=()=>{document.body.classList.add("print-quote-detail");try{window.print();}finally{document.body.classList.remove("print-quote-detail");}};
 $("exportDetails").onclick=()=>{
   const map=new Map(data.leads.map(l=>[l.id,l]));
-  csv("cotizaciones-detalle-vircoon.csv",[["Referencia","Fecha","Versión precios","Cliente","Empresa","Correo","Formato","Cantidad original","Tipo desarrollo","Guion","Locución","Módulos","Recurso","Cantidad ítem","Unidad","Precio unitario neto","Subtotal neto","Neto cotización","IVA cotización","Total cotización"],...data.quotes.flatMap(q=>{
-    const l=map.get(q.lead_id),i=q.inputs||{},lines=originalLines(q);return (lines.length?lines:[{}]).map(line=>[q.id,date(q.created_at),q.rate_version,l?l.first_name+" "+l.last_name:"",l?.company,l?.email,formats[i.format]||i.format,i.quantity,resourceLabel(q,i.development),resourceLabel(q,i.script),resourceLabel(q,i.voice),i.modules,line.label||line.key,line.qty,line.unit,unitPrice(line),line.amount,q.net,q.iva,q.total]);
+  csv("cotizaciones-detalle-vircoon.csv",[["Referencia","Fecha","Versión precios","Cliente","Empresa","Correo","Formato","Cantidad original","Páginas equivalentes o de guion","Minutos estimados","Versión cálculo","Tipo desarrollo","Guion","Locución","Módulos","Recurso","Cantidad ítem","Unidad","Precio unitario neto","Subtotal neto","Neto cotización","IVA cotización","Total cotización"],...data.quotes.flatMap(q=>{
+    const l=map.get(q.lead_id),i=q.inputs||{},m=quoteMetrics(q),lines=originalLines(q);return (lines.length?lines:[{}]).map(line=>[q.id,date(q.created_at),q.rate_version,l?l.first_name+" "+l.last_name:"",l?.company,l?.email,formats[i.format]||i.format,i.quantity,m.pages,m.minutes,m.version,resourceLabel(q,i.development),resourceLabel(q,i.script),resourceLabel(q,i.voice),i.modules,line.label||line.key,line.qty,line.unit,unitPrice(line),line.amount,q.net,q.iva,q.total]);
   })]);
 };
 
