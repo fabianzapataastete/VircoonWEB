@@ -64,3 +64,17 @@ input:focus,select:focus,.admin-body input:focus{outline:2px solid #24e6d3;outli
 .detail-footer{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:18px}
 @media(max-width:660px){.admin-tabs .price-tab{margin-left:0}.quote-detail{padding:16px}.detail-grid{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}.detail-head img{width:135px}}
 @media print{body.print-quote-detail{display:block!important;background:#fff!important;min-height:0}.print-quote-detail .admin-header,.print-quote-detail .admin-main,.print-quote-detail .detail-footer{display:none!important}.print-quote-detail dialog#quoteDetail[open]{display:block!important;position:static!important;width:100%!important;max-width:none;max-height:none;height:auto;overflow:visible;margin:0;padding:0;border:0;box-shadow:none;background:white}.print-quote-detail dialog::backdrop{display:none}.print-quote-detail .table-wrap{overflow:visible}.print-quote-detail table.detail-table{min-width:0}.print-quote-detail .detail-grid>div,.print-quote-detail tr,.print-quote-detail .detail-totals{break-inside:avoid}.print-quote-detail thead{display:table-header-group}.print-quote-detail .detail-grid{gap:6px}.print-quote-detail .detail-grid>div{padding:5px 8px}}
+
+/* Logo de cabecera: mismas dimensiones y puntos de quiebre que el sitio principal. */
+@media screen {
+  .top-inner,.admin-header{min-height:108px;padding-top:0;padding-bottom:0}
+  .top-inner .brand,.admin-header .brand{display:block;width:198px;height:94px;flex:none;overflow:visible}
+  .top-inner .brand img,.admin-header .brand img{display:block;width:100%;height:100%;max-height:none;object-fit:contain;object-position:center;border-radius:0}
+}
+@media screen and (max-width:900px){
+  .top-inner,.admin-header{min-height:94px;padding-top:6px;padding-bottom:6px}
+  .top-inner .brand,.admin-header .brand{width:170px;height:82px}
+}
+@media screen and (max-width:560px){
+  .top-inner .brand,.admin-header .brand{width:154px}
+}
