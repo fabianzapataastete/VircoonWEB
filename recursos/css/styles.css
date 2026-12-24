@@ -750,3 +750,7 @@ img { max-width: 100%; display: block; }
     height: 74px;
   }
 }
+/* Calculadora Vircoon: conservar menú navegable al añadir una opción. */
+.site-header__nav .nav-calculadora{white-space:nowrap}
+.site-header__nav .nav-calculadora:hover{color:#087f77}
+@media(min-width:901px) and (max-width:1350px){.site-header__nav{gap:12px;font-size:12px}.site-header__nav .nav-lms{padding:9px 12px}.site-header__nav .nav-cta{padding:12px 14px}}

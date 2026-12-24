@@ -160,3 +160,9 @@ footer a[href*="vircoon.com/academia"],
 .product-teaser:after{display:block;background:url("../images/simulador-excel.jpg") center/cover no-repeat}
 @media(max-width:900px){.product-teaser{background:#06283a}.product-teaser:after{position:relative;right:auto;top:auto;display:block;flex:none;width:100%;max-width:660px;transform:none;margin-top:8px}}
 #simulador-excel{scroll-margin-top:108px}
+
+/* Calculadora Vircoon: menú integrado y ancho adaptable. */
+.site-header nav .nav-calculadora{white-space:nowrap}
+.site-header nav .nav-calculadora:hover{color:#087f77}
+@media(min-width:1101px) and (max-width:1350px){.site-header{padding-inline:clamp(18px,3vw,44px)}.site-header nav{gap:13px;font-size:12px}.site-header .nav-lms{padding:9px 12px}.site-header .nav-cta{padding:12px 14px}}
+@media(max-width:1100px){.menu-button{display:block}.site-header nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;padding:20px 25px;box-shadow:0 25px 45px rgba(0,0,0,.12);flex-direction:column;align-items:stretch;gap:0}.site-header nav.open{display:flex}.site-header nav>a:not(.nav-cta):not(.nav-lms){padding:13px 0}.site-header nav>a.active:after{bottom:5px}.site-header nav .nav-lms,.site-header nav .nav-cta{margin-top:8px}}
