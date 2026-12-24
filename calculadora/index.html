@@ -46,7 +46,11 @@ details.panel{padding:0}summary{cursor:pointer;font-weight:680;list-style:none;p
 </section>
 <dialog id="privacyDialog"><h2>Aviso de privacidad</h2><p>Vircoon utiliza tu nombre, empresa, correo y los demás datos que voluntariamente proporciones para habilitar la calculadora, gestionar tus estimaciones y atender consultas relacionadas. Si autorizas recibir comunicaciones comerciales, podremos utilizar tus datos para esa finalidad adicional.</p><p>Los registros quedan disponibles para la administración autorizada. Puedes solicitar acceso, rectificación, eliminación o revocar tu autorización escribiendo a contacto@vircoon.com. Evita ingresar información sensible.</p><button type="button" class="reset" id="privacyClose">Cerrar</button></dialog>
 <div id="calculator" hidden>
-  <div class="intro"><div><h1>Estima el costo de tu desarrollo</h1><p>Configura el contenido y los recursos de tu curso para conocer el valor estimado.</p></div><button class="reset" type="button" id="reset">Reiniciar cotización</button></div>
+  <section class="client-session" aria-label="Sesión de cliente">
+    <div class="client-profile"><div id="clientInitials" class="client-avatar" aria-hidden="true"></div><div class="client-identity"><strong id="clientName"></strong><span id="clientEmail"></span></div></div>
+    <div class="client-actions"><button class="reset new-quote" type="button" id="reset">Nueva cotización</button><button class="reset" type="button" id="changeUser">Cambiar usuario</button></div>
+  </section>
+  <div class="intro"><div><h1>Estima el costo de tu desarrollo</h1><p>Configura el contenido y los recursos de tu curso para conocer el valor estimado.</p></div></div>
   <div class="layout">
     <form class="form-stack" id="configuration" novalidate>
       <section class="panel">

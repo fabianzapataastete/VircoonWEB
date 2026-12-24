@@ -78,3 +78,10 @@ input:focus,select:focus,.admin-body input:focus{outline:2px solid #24e6d3;outli
 @media screen and (max-width:560px){
   .top-inner .brand,.admin-header .brand{width:154px}
 }
+
+/* Cliente activo y acciones de sesión */
+.client-session{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:0 0 25px;box-shadow:var(--shadow)}
+.client-profile{display:flex;align-items:center;gap:12px;min-width:0}.client-avatar{display:grid;place-items:center;flex:0 0 43px;height:43px;border-radius:50%;background:#e4f5f3;color:#087f77;font-weight:800;text-transform:uppercase;letter-spacing:1px}.client-identity{min-width:0;display:grid;gap:3px}.client-identity strong,.client-identity span{overflow-wrap:anywhere}.client-identity strong{color:var(--ink);font-size:14px}.client-identity span{color:var(--muted);font-size:12px}
+.client-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.client-actions .reset{font-size:13px;padding:10px 14px;cursor:pointer}.client-actions .new-quote{background:var(--ink);color:#fff;border-color:var(--ink)}.client-actions .new-quote:hover{background:var(--navy2)}.client-actions button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:600px){.client-session{padding:12px;gap:13px}.client-profile{width:100%}.client-actions{width:100%}.client-actions .reset{flex:1 1 auto;padding:9px 10px}}
+@media print{.client-session{display:none!important}}
