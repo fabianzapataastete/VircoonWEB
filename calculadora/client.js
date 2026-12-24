@@ -59,4 +59,4 @@ $("print").onclick=async()=>{
   finally{btn.textContent="Guardar cotización / PDF";if(ticket===sequence)btn.disabled=false;}
 };
 try{const s=await api("session");s.access?showCalculator():showGate();}
-catch(e){showGate();status("La aplicación no está conectada al servidor. Abre la dirección indicada al iniciar el servidor local.",true);$("accessButton").disabled=true;}
+catch(e){showGate();const local=["localhost","127.0.0.1",""].includes(location.hostname);status(local?"La aplicación no está conectada al servidor local. Abre la dirección indicada al iniciarlo.":"La calculadora está temporalmente en mantenimiento. Intenta más tarde o contacta a Vircoon.",true);$("accessButton").disabled=true;}
