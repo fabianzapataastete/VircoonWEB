@@ -116,37 +116,108 @@ document.addEventListener('DOMContentLoaded', () => {
   const testimonialCards = Array.from(document.querySelectorAll('.testimonial-card'));
   const testimonialPrev = document.querySelector('[data-testimonial-prev]');
   const testimonialNext = document.querySelector('[data-testimonial-next]');
-  let testimonialIndex = 0;
 
-  const getVisibleTestimonials = () => {
-    if (window.matchMedia('(max-width: 640px)').matches) return 1;
-    if (window.matchMedia('(max-width: 1000px)').matches) return 2;
-    return 3;
-  };
-
-  const updateTestimonials = () => {
-    if (!testimonialTrack || !testimonialCards.length) return;
-    const card = testimonialCards[0];
-    const gap = parseFloat(getComputedStyle(testimonialTrack).gap) || 0;
-    const visible = getVisibleTestimonials();
-    const maxIndex = Math.max(0, testimonialCards.length - visible);
-    testimonialIndex = Math.min(testimonialIndex, maxIndex);
-    testimonialTrack.style.transform = `translateX(-${testimonialIndex * (card.offsetWidth + gap)}px)`;
-    if (testimonialPrev) testimonialPrev.disabled = testimonialIndex === 0;
-    if (testimonialNext) testimonialNext.disabled = testimonialIndex === maxIndex;
-  };
-
-  if (testimonialTrack && testimonialPrev && testimonialNext) {
-    testimonialPrev.addEventListener('click', () => {
-      testimonialIndex = Math.max(0, testimonialIndex - 1);
-      updateTestimonials();
-    });
-    testimonialNext.addEventListener('click', () => {
-      testimonialIndex += 1;
-      updateTestimonials();
-    });
-    window.addEventListener('resize', updateTestimonials);
-    updateTestimonials();
+  if (testimonialTrack && testimonialCards.length && testimonialPrev && testimonialNext) {
+    const section = testimonialTrack.closest('.testimonials-section');
+    const viewport = testimonialTrack.closest('.testimonial-viewport');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const length = testimonialCards.length;
+    const cloneCount = Math.min(3, length);
+    const duration = 850;
+    let index = 0, moving = false, motionTimer = null, timer = null, animations = [];
+    let visible = !('IntersectionObserver' in window), hovered = false, focused = false;
+    const makeClone = card => {
+      const clone = card.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      clone.setAttribute('inert', '');
+      clone.removeAttribute('id');
+      clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+      return clone;
+    };
+    // Identical buffer cards allow a seamless wrap in either direction.
+    testimonialTrack.prepend(...testimonialCards.slice(-cloneCount).map(makeClone));
+    testimonialTrack.append(...testimonialCards.slice(0, cloneCount).map(makeClone));
+    const cards = Array.from(testimonialTrack.children).filter(el => el.matches('.testimonial-card'));
+    const getVisible = () => window.matchMedia('(max-width: 640px)').matches ? 1 : window.matchMedia('(max-width: 1000px)').matches ? 2 : 3;
+    const normalized = i => ((i % length) + length) % length;
+    const position = (animate = false) => {
+      const gap = parseFloat(getComputedStyle(testimonialTrack).gap) || 0;
+      const width = (parseFloat(getComputedStyle(testimonialCards[0]).width) || testimonialCards[0].offsetWidth) + gap;
+      testimonialTrack.style.transition = animate && !reduceMotion.matches ? '' : 'none';
+      testimonialTrack.style.transform = 'translate3d(' + (-(cloneCount + index) * width) + 'px,0,0)';
+      if (!animate) { void testimonialTrack.offsetWidth; testimonialTrack.style.transition = ''; }
+      testimonialPrev.disabled = length <= getVisible();
+      testimonialNext.disabled = length <= getVisible();
+    };
+    function cancelAnimations(){
+      animations.forEach(animation => animation.cancel());
+      animations = [];
+    }
+    function finish(){
+      clearTimeout(motionTimer);
+      motionTimer = null;
+      cancelAnimations();
+      index = normalized(index);
+      moving = false;
+      position(false);
+    }
+    function schedule(){
+      clearTimeout(timer);
+      timer = null;
+      if (!visible || hovered || focused || document.hidden || reduceMotion.matches || length <= getVisible()) return;
+      timer = setTimeout(() => move(1), 10000);
+    }
+    function animateCard(card, keyframes){
+      if (!card?.animate || reduceMotion.matches) return;
+      animations.push(card.animate(keyframes, {duration, easing:'cubic-bezier(.24,.72,.25,1)', fill:'none'}));
+    }
+    function move(direction){
+      if (moving || length <= getVisible()) { schedule(); return; }
+      const oldPhysical = cloneCount + index;
+      const count = getVisible();
+      index += direction;
+      if (reduceMotion.matches) { index = normalized(index); position(false); schedule(); return; }
+      moving = true;
+      const newPhysical = cloneCount + index;
+      const outgoing = direction > 0 ? cards[oldPhysical] : cards[oldPhysical + count - 1];
+      const incoming = direction > 0 ? cards[newPhysical + count - 1] : cards[newPhysical];
+      // The edge cards gently dip into perspective; the remaining ones glide in depth.
+      animateCard(outgoing, [
+        {transform:'perspective(1000px) translateY(0) rotateY(0deg) scale(1)',opacity:1},
+        {transform:'perspective(1000px) translateY(4px) rotateY(' + (direction * 6) + 'deg) scale(.96)',opacity:.9,offset:.4},
+        {transform:'perspective(1000px) translateY(13px) rotateY(' + (direction * 12) + 'deg) scale(.87)',opacity:.55}
+      ]);
+      animateCard(incoming, [
+        {transform:'perspective(1000px) translateY(13px) rotateY(' + (-direction * 12) + 'deg) scale(.87)',opacity:.55},
+        {transform:'perspective(1000px) translateY(2px) rotateY(' + (-direction * 4) + 'deg) scale(.98)',opacity:.94,offset:.68},
+        {transform:'perspective(1000px) translateY(0) rotateY(0deg) scale(1)',opacity:1}
+      ]);
+      for(let i=Math.max(oldPhysical,newPhysical);i<Math.min(oldPhysical+count,newPhysical+count);i++){
+        animateCard(cards[i], [
+          {transform:'translateY(0) scale(1)'},
+          {transform:'translateY(-6px) scale(.975)',offset:.48},
+          {transform:'translateY(0) scale(1)'}
+        ]);
+      }
+      position(true);
+      motionTimer = setTimeout(finish, duration + 45);
+      schedule();
+    }
+    testimonialPrev.addEventListener('click', () => move(-1));
+    testimonialNext.addEventListener('click', () => move(1));
+    viewport?.addEventListener('mouseenter', () => { hovered = true; schedule(); });
+    viewport?.addEventListener('mouseleave', () => { hovered = false; schedule(); });
+    section?.addEventListener('focusin', () => { focused = true; schedule(); });
+    section?.addEventListener('focusout', event => { focused = section.contains(event.relatedTarget); schedule(); });
+    if (section && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => { visible = entries[0]?.isIntersecting ?? false; schedule(); }, {threshold:.15});
+      observer.observe(section);
+    }
+    document.addEventListener('visibilitychange', schedule);
+    reduceMotion.addEventListener?.('change', () => { finish(); schedule(); });
+    window.addEventListener('resize', () => { finish(); schedule(); });
+    position(false);
+    schedule();
   }
   const form = document.querySelector('.contact-form');
   if (form) form.addEventListener('submit', event => {

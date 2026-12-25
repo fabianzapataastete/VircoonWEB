@@ -1,0 +1,14 @@
+/* Individual transform properties keep existing pointer-tilt effects intact. */
+.vircoon-assembly-grid{position:relative}
+@media(prefers-reduced-motion:no-preference){
+ .vircoon-assembly-card{
+  translate:var(--assembly-x,0px) var(--assembly-y,0px);
+  scale:var(--assembly-scale,1);
+  opacity:var(--assembly-opacity,1);
+  transform-origin:center center;
+  will-change:translate,scale,opacity;
+ }
+}
+@media print{
+ .vircoon-assembly-card{translate:none!important;scale:1!important;opacity:1!important}
+}
