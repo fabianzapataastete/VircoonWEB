@@ -1,0 +1,108 @@
+/* VIRCOON CINEMATIC — movimiento de marca, con degradación progresiva.
+   Identidad V1/V2 y recursos audiovisuales existentes conservados. */
+:root{
+  --cine-x:0px;--cine-y:0px;--cine-scroll-y:0px;
+  --cine-ease:cubic-bezier(.2,.75,.22,1);
+}
+/* Aurora ambiental: la luz se desplaza detrás del contenido, no sobre el texto. */
+.hero,.section.compact,.testimonials-section{position:relative;isolation:isolate}
+.hero::before,.section.compact::before,.testimonials-section::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 13% 77%,rgba(36,230,211,.20),transparent 43%),
+    radial-gradient(ellipse at 55% 17%,rgba(80,204,232,.13),transparent 42%),
+    radial-gradient(ellipse at 88% 95%,rgba(4,102,132,.09),transparent 46%);
+  background-size:145% 145%,155% 155%,140% 140%;
+  background-position:0% 12%,100% 10%,55% 90%;
+}
+.section.compact::before,.testimonials-section::before{
+  background-image:
+    radial-gradient(ellipse at 9% 75%,rgba(36,230,211,.13),transparent 41%),
+    radial-gradient(ellipse at 83% 8%,rgba(80,204,232,.09),transparent 38%),
+    radial-gradient(ellipse at 88% 95%,rgba(6,40,58,.055),transparent 44%);
+}
+.cinematic-ribbons{
+  position:absolute;inset:0;width:100%;height:100%;z-index:-1;
+  pointer-events:none;display:block;opacity:.98;
+}
+.hero-copy{position:relative;z-index:1}
+.hero-stage{z-index:2}
+/* El retrato, el fondo audiovisual y los textos siguen en sus capas originales.
+   Las distancias pequeñas producen un efecto de profundidad, no de flotación. */
+.hero-stage>img.hero-person{
+  translate:var(--cine-portrait-x,0px) var(--cine-portrait-y,0px);
+  transition:translate 650ms var(--cine-ease);
+}
+.hero-background-video{
+  scale:1.035;
+  translate:var(--cine-video-x,0px) var(--cine-video-y,0px);
+  transition:translate 900ms var(--cine-ease);
+}
+.hero-stage .tag-one,.hero-stage .tag-two{transition:translate 650ms var(--cine-ease)}
+.hero-stage .tag-one{translate:var(--cine-front-x,0px) var(--cine-front-y,0px)}
+.hero-stage .tag-two{translate:var(--cine-back-x,0px) var(--cine-back-y,0px)}
+/* Un halo interactivo sigue el punto de interés sin iluminar la fotografía. */
+.cinematic-spotlight{position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 260px 220px at var(--spot-x,72%) var(--spot-y,24%),rgba(80,204,232,.15),rgba(36,230,211,.055) 42%,transparent 74%);
+  opacity:var(--spot-opacity,.3);transition:opacity 250ms ease;mix-blend-mode:screen;
+}
+.hero-stage .cinematic-spotlight{z-index:1}
+/* Tipografía cinemática de entrada. Conservamos el texto rotatorio original. */
+@media (prefers-reduced-motion:no-preference){
+  .hero .hero-copy>h1{animation:cinematic-title 1000ms var(--cine-ease) 110ms backwards}
+  .hero .hero-copy>.lead{animation:cinematic-copy 820ms var(--cine-ease) 250ms both}
+  .hero .hero-copy>.actions{animation:cinematic-copy 780ms var(--cine-ease) 350ms both}
+  .hero::before,.section.compact::before,.testimonials-section::before{animation:cinematic-aurora 19s ease-in-out infinite alternate}
+  @keyframes cinematic-title{0%{opacity:0;translate:0 22px;clip-path:inset(0 0 14% 0)}100%{opacity:1;translate:0 0;clip-path:inset(0 0 0 0)}}
+  @keyframes cinematic-copy{from{opacity:0;translate:0 13px}to{opacity:1;translate:0 0}}
+  @keyframes cinematic-aurora{0%{background-position:0% 12%,100% 10%,55% 90%}100%{background-position:58% 72%,45% 42%,90% 20%}}
+}
+/* Luz y perspectiva de las tarjetas. Sin modificar la grilla ni sus textos. */
+.cinematic-card{position:relative;isolation:isolate;overflow:hidden;transform-style:preserve-3d;}
+.cinematic-card::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(ellipse 245px 210px at var(--card-x,50%) var(--card-y,50%),rgba(36,230,211,.23),rgba(36,230,211,.07) 42%,transparent 75%);
+  opacity:var(--card-glow,0);transition:opacity 220ms ease;
+}
+.cinematic-card::after{
+  content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);opacity:var(--card-glow,0);transition:opacity 220ms ease;
+}
+.capability-grid .capability-card.cinematic-card:hover,.services-grid .service-card.cinematic-card:hover{
+  transform:perspective(900px) translateY(-5px) rotateX(var(--card-rx,0deg)) rotateY(var(--card-ry,0deg));
+  transition:transform 160ms var(--cine-ease),box-shadow 250ms var(--cine-ease),background 250ms var(--cine-ease);
+  box-shadow:0 27px 42px -23px rgba(6,40,58,.39),0 10px 25px rgba(9,143,135,.12),inset 0 1px 1px #fff;
+}
+.stats-grid>.cinematic-card::before{
+  background:radial-gradient(ellipse 230px 200px at var(--card-x,50%) var(--card-y,50%),rgba(52,235,218,.24),transparent 72%);
+}
+.cinematic-card:focus-within{--card-glow:1}
+.cinematic-card .card-icon{translate:var(--icon-x,0px) var(--icon-y,0px);transition:translate 180ms var(--cine-ease)}
+/* Enlaces y CTA magnéticos: leve respuesta al puntero, sin afectar colocación. */
+.cinematic-magnetic{translate:var(--mag-x,0px) var(--mag-y,0px);transition:translate 180ms var(--cine-ease),transform 220ms var(--cine-ease),box-shadow 220ms var(--cine-ease),background 220ms ease}
+.cinematic-magnetic:focus-visible{translate:none}
+/* Movimiento ligado al scroll: imagen destacada y texto audiovisual en planos diferentes. */
+.product-teaser::after{translate:0 var(--product-scroll-y,0px);scale:var(--product-scroll-scale,1);transition:scale 100ms linear,translate 100ms linear;}
+.video-band .video-content{translate:0 var(--video-scroll-y,0px);transition:translate 100ms linear;}
+/* Indicador de avance integrado discretamente bajo la barra superior. */
+.cinematic-scroll-progress{position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none;z-index:90;overflow:hidden}
+.cinematic-scroll-progress>span{display:block;width:100%;height:100%;transform:scaleX(var(--page-progress,0));transform-origin:left;background:linear-gradient(90deg,#36ead2,#07999a);box-shadow:0 0 10px rgba(36,230,211,.5)}
+/* Velo cromático breve para navegar entre páginas públicas. */
+.cinematic-transition{position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:0;visibility:hidden;background:linear-gradient(120deg,#e2f8f5 0%,#fff 55%,#effbfa 100%);transition:opacity 200ms var(--cine-ease),visibility 200ms}
+body.cinematic-leaving .cinematic-transition{opacity:1;visibility:visible;pointer-events:auto}
+body.cinematic-arriving .cinematic-transition{animation:cinematic-arrive 300ms var(--cine-ease) both}
+@keyframes cinematic-arrive{0%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@media (max-width:760px){
+  .hero::before{background-size:170% 170%,150% 150%,150% 150%}
+  .cinematic-ribbons{opacity:.73}
+  .hero-stage>img.hero-person,.hero-stage .tag-one,.hero-stage .tag-two,.hero-background-video{translate:none}
+  .product-teaser::after,.video-band .video-content{translate:none;scale:1}
+  .cinematic-card{transform-style:flat}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero .hero-copy>h1,.hero .hero-copy>.lead,.hero .hero-copy>.actions,.hero::before,.section.compact::before,.testimonials-section::before{animation:none!important}
+  .hero-stage>img.hero-person,.hero-stage .tag-one,.hero-stage .tag-two,.hero-background-video,.cinematic-magnetic,.cinematic-card,.product-teaser::after,.video-band .video-content{translate:none!important;transition:none!important}
+  .hero-stage>img.hero-person{transform:translateX(-50%)}
+  .product-teaser::after{scale:1}
+  .cinematic-ribbons,.cinematic-transition{display:none}
+}

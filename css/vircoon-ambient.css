@@ -1,0 +1,26 @@
+/* Movimiento ambiental continuo en las demás secciones públicas. */
+.cinematic-ambient-section{position:relative;isolation:isolate}
+.cinematic-section-ambient{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  z-index:-1;pointer-events:none;opacity:1;
+}
+/* Sobre los videos se añade una película luminosa, debajo de todo el contenido. */
+.cinematic-ambient-section.ambient-over-video .cinematic-section-ambient{z-index:1}
+.stats-band.ambient-over-video .stats-heading,.stats-band.ambient-over-video .stats-grid{position:relative;z-index:2}
+.video-band.ambient-over-video .video-content{position:relative;z-index:2}
+.product-teaser.cinematic-ambient-section .cinematic-section-ambient{z-index:2}
+/* Los resplandores se adaptan a la superficie para preservar el contraste. */
+.trust-strip.cinematic-ambient-section .cinematic-section-ambient{opacity:.67}
+.cta-panel.cinematic-ambient-section .cinematic-section-ambient{opacity:.85;border-radius:inherit}
+.page-hero.cinematic-ambient-section .cinematic-section-ambient{opacity:1}
+.services-grid.cinematic-ambient-section .cinematic-section-ambient{opacity:1}
+@media(max-width:660px){.cinematic-section-ambient{opacity:.85}}
+@media(prefers-reduced-motion:reduce){.cinematic-section-ambient{display:none!important}}
+/* Las herramientas usan una sola superficie ambiental detrás de los datos. */
+[data-vircoon-ambient="shell"] main.cinematic-ambient-section>.cinematic-section-ambient{opacity:.62}
+/* HABLEMOS: efecto en todo el fondo de la sección, fuera del panel.
+   La máscara del canvas conserva completamente limpia la superficie del cuadro. */
+.cinematic-cta-shell{display:flow-root;position:relative;isolation:isolate}
+.cinematic-cta-shell>.cinematic-section-ambient{
+  inset:0;width:100%;height:100%;z-index:-1;opacity:1;border-radius:0;
+}

@@ -1,0 +1,9 @@
+/* Transición editorial de sección: el diseño y sus límites permanecen fijos.
+   Solo se modula el nivel de opacidad durante la llegada al viewport. */
+.vircoon-sequence-panel.vircoon-sequence-active{
+  opacity:var(--sequence-opacity,1);
+}
+.cinematic-scroll-progress{display:none!important}
+@media(prefers-reduced-motion:reduce),print{
+  .vircoon-sequence-panel.vircoon-sequence-active{opacity:1!important}
+}
