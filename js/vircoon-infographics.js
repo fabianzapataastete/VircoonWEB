@@ -32,13 +32,18 @@
     fitInfographics();
     sections.forEach(section=>{
       const button=section.querySelector("[data-info-motion]");
+      const diagram=section.querySelector(".info-flow-diagram,.info-anatomy-diagram");
       let visible=false,paused=false;
       function sync(){
         section.classList.toggle("is-infographic-playing",visible&&!paused&&!reduce.matches);
         if(button){
           button.hidden=reduce.matches;
           button.setAttribute("aria-pressed",String(paused));
-          button.innerHTML=paused?'<span aria-hidden="true" class="info-control-icon">▶</span> Reanudar animación':'<span aria-hidden="true" class="info-control-icon">Ⅱ</span> Pausar animación';
+        }
+        diagram?.toggleAttribute("data-graph-clickable",!reduce.matches);
+        if(diagram){
+          if(reduce.matches)diagram.removeAttribute("title");
+          else diagram.title=paused?"Clic para reanudar la animación":"Clic para pausar la animación";
         }
       }
       const core=section.querySelector(".info-anatomy-core");
@@ -76,7 +81,7 @@
         },{passive:true});
         visual.addEventListener("pointerleave",resetFlowTilt,{passive:true});
       });
-      button?.addEventListener("click",()=>{paused=!paused;if(paused){resetTilt();resetFlowTilt();}sync();});
+      diagram?.addEventListener("click",()=>{if(reduce.matches)return;paused=!paused;if(paused){resetTilt();resetFlowTilt();}sync();});
       if("IntersectionObserver" in window){
         const observer=new IntersectionObserver(entries=>{
           visible=entries[0]?.isIntersecting??false;sync();

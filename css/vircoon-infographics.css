@@ -181,3 +181,9 @@
  .info-fit-critical .info-anatomy-side{gap:5px}
 }
 @media(prefers-reduced-motion:reduce){.info-flow .info-illustration{transform:none!important}}
+
+/* Direct interaction with the diagrams; keyboard control stays available. */
+.info-graph-control{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.info-graph-control[hidden]{display:none}
+[data-graph-clickable]{cursor:pointer}
+.info-flow-diagram:focus-within,.info-anatomy-diagram:focus-within{outline:2px solid #24bfae;outline-offset:5px}
