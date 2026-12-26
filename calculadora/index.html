@@ -21,14 +21,14 @@ details.panel{padding:0}summary{cursor:pointer;font-weight:680;list-style:none;p
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{body{background:white;color:#111;font-size:12pt}.top{box-shadow:none;background:white;color:#102e5c;border-bottom:2px solid #102e5c}.top-inner{min-height:55px;padding:0}.brand-mark{display:none}.top-title{color:#28588a}.intro,.form-stack,.foot,.action,.breakdown,.quote-top:after{display:none!important}main{padding:15px 0;max-width:none}.layout{display:block}.quote{border:0;box-shadow:none;position:static;overflow:visible;border-radius:0}.quote-top{background:white;color:#102e5c;padding:0 0 14px;border-bottom:1px solid #aebed1}.quote-top h2,.currency{color:#465b73}.total{font-size:32pt}.quote-body{padding:16px 0}.print-only{display:block;margin:0 0 17px;color:#3a4e66}.cost-row{font-size:11pt;break-inside:avoid}.cost-row strong{color:#111}.notice{color:#444}.quote-heading{font-size:13pt}@page{margin:16mm}}
 </style>
-<link rel="stylesheet" href="./v2.css"><link rel="stylesheet" href="../css/vircoon-v2-ui.css"><link rel="stylesheet" href="./brand.css"><link rel="icon" href="./vircoon-logo.png">
+<link rel="stylesheet" href="./v2.css"><link rel="stylesheet" href="../css/vircoon-v2-ui.css"><link rel="stylesheet" href="./brand.css"><link rel="icon" href="./vircoon-logo.webp">
 <link rel="stylesheet" href="../css/vircoon-ambient.css"><link rel="stylesheet" href="../css/vircoon-pointer.css"><link rel="stylesheet" href="../css/vircoon-theme.css"><link rel="stylesheet" href="../css/vircoon-original3d.css?v=2"><link rel="stylesheet" href="../css/vircoon-site3d.css?v=1"><link rel="stylesheet" href="../css/vircoon-navigation.css?v=2"></head>
 <body class="vircoon-calc-v2" data-vircoon-ambient="shell">
-<header class="top"><div class="top-inner"><a class="brand" href="../index.html" aria-label="Vircoon, sitio corporativo"><img src="./vircoon-logo.png" alt="Vircoon · Aprendizaje que impulsa tu futuro"></a><nav class="top-nav" aria-label="Navegación"><a href="../index.html" class="site-link">Inicio</a><span class="top-title">Calculadora de desarrollo</span><a href="./admin.html" class="admin-link">Administración <span aria-hidden="true">↗</span></a></nav><button class="vircoon-theme-toggle" type="button" aria-label="Modo oscuro" aria-pressed="false" title="Cambiar a modo oscuro" hidden><span class="vircoon-theme-sun" aria-hidden="true">&#9728;</span><span class="vircoon-theme-moon" aria-hidden="true">&#9790;</span><span class="vircoon-theme-thumb" aria-hidden="true"></span></button></div></header>
+<header class="top"><div class="top-inner"><a class="brand" href="../index.html" aria-label="Vircoon, sitio corporativo"><img src="./vircoon-logo.webp" alt="Vircoon · Aprendizaje que impulsa tu futuro"></a><nav class="top-nav" aria-label="Navegación"><a href="../index.html" class="site-link">Inicio</a><span class="top-title">Calculadora de desarrollo</span><a href="./admin.html" class="admin-link">Administración <span aria-hidden="true">↗</span></a></nav><button class="vircoon-theme-toggle" type="button" aria-label="Modo oscuro" aria-pressed="false" title="Cambiar a modo oscuro" hidden><span class="vircoon-theme-sun" aria-hidden="true">&#9728;</span><span class="vircoon-theme-moon" aria-hidden="true">&#9790;</span><span class="vircoon-theme-thumb" aria-hidden="true"></span></button></div></header>
 <main>
 <div id="status" class="status" role="status" hidden></div>
 <section class="gate panel" id="gate" hidden>
-  <div class="gate-intro"><h1>Cotiza tu próximo <em>proyecto.</em></h1><p>Conoce el costo estimado de tu desarrollo e-learning. Completa tus datos para acceder a la calculadora de Vircoon.</p><span class="v3d-stage v3d-gate-art" data-model="calculator" aria-hidden="true"><img class="v3d-fallback" src="../images/device3d/calculator.png" alt="" decoding="async" loading="lazy"></span></div>
+  <div class="gate-intro"><h1>Cotiza tu próximo <em>proyecto.</em></h1><p>Conoce el costo estimado de tu desarrollo e-learning. Completa tus datos para acceder a la calculadora de Vircoon.</p><span class="v3d-stage v3d-gate-art" data-model="calculator" aria-hidden="true"><img class="v3d-fallback" src="../images/device3d/calculator.webp" alt="" decoding="async" loading="lazy"></span></div>
   <form id="leadForm">
     <div class="fields">
       <div class="field"><label for="first_name">Nombre *</label><input id="first_name" name="first_name" required maxlength="80" autocomplete="given-name"></div>
@@ -50,11 +50,11 @@ details.panel{padding:0}summary{cursor:pointer;font-weight:680;list-style:none;p
     <div class="client-profile"><div id="clientInitials" class="client-avatar" aria-hidden="true"></div><div class="client-identity"><strong id="clientName"></strong><span id="clientEmail"></span></div></div>
     <div class="client-actions"><button class="reset new-quote" type="button" id="reset">Nueva cotización</button><button class="reset" type="button" id="changeUser">Cambiar usuario</button></div>
   </section>
-  <div class="intro"><div><h1>Estima el costo de tu desarrollo</h1><p>Configura el contenido y los recursos de tu curso para conocer el valor estimado.</p></div><span class="v3d-stage v3d-calc-intro-art" data-model="calculator" aria-hidden="true"><img class="v3d-fallback" src="../images/device3d/calculator.png" alt="" decoding="async" loading="lazy"></span></div>
+  <div class="intro"><div><h1>Estima el costo de tu desarrollo</h1><p>Configura el contenido y los recursos de tu curso para conocer el valor estimado.</p></div><span class="v3d-stage v3d-calc-intro-art" data-model="calculator" aria-hidden="true"><img class="v3d-fallback" src="../images/device3d/calculator.webp" alt="" decoding="async" loading="lazy"></span></div>
   <div class="layout">
     <form class="form-stack" id="configuration" novalidate>
       <section class="panel">
-        <div class="section-head"><span class="v3d-stage section-icon v3d-calc-icon" data-model="document" aria-hidden="true"><img class="v3d-fallback" src="../images/device3d/document.png" alt="" decoding="async" loading="lazy"></span><div><h2>Contenido del curso</h2><p>Ingresa el volumen de contenido que necesitas desarrollar.</p></div></div>
+        <div class="section-head"><span class="v3d-stage section-icon v3d-calc-icon" data-model="document" aria-hidden="true"><img class="v3d-fallback" src="../images/device3d/document.webp" alt="" decoding="async" loading="lazy"></span><div><h2>Contenido del curso</h2><p>Ingresa el volumen de contenido que necesitas desarrollar.</p></div></div>
         <div class="fields">
           <div class="field"><label for="format">Formato del contenido</label><select id="format"><option value="slides">Slides (diapositivas)</option><option value="pages">Páginas</option><option value="tasks" selected>Tareas</option></select></div>
           <div class="field"><label for="quantity">Cantidad</label><input type="number" id="quantity" min="0" step="1" value="0" inputmode="numeric"></div>
@@ -63,7 +63,7 @@ details.panel{padding:0}summary{cursor:pointer;font-weight:680;list-style:none;p
         <p id="durationReference" class="duration-reference">Referencia: 60 tareas de ofimática (por ejemplo, Excel básico) equivalen a unos 100 minutos de curso.</p>
       </section>
       <section class="panel">
-        <div class="section-head"><span class="v3d-stage section-icon v3d-calc-icon" data-model="multimedia" aria-hidden="true"><img class="v3d-fallback" src="../images/device3d/multimedia.png" alt="" decoding="async" loading="lazy"></span><div><h2>Producción del contenido</h2><p>Elige el tipo de guion, voz y desarrollo audiovisual.</p></div></div>
+        <div class="section-head"><span class="v3d-stage section-icon v3d-calc-icon" data-model="multimedia" aria-hidden="true"><img class="v3d-fallback" src="../images/device3d/multimedia.webp" alt="" decoding="async" loading="lazy"></span><div><h2>Producción del contenido</h2><p>Elige el tipo de guion, voz y desarrollo audiovisual.</p></div></div>
         <div class="fields">
           <div class="field wide"><label for="script">Guion y preparación de contenidos</label><select id="script"><option value="matrix">Guion matriz y guion de locución</option><option value="style">Corrección de estilo y guion de locución</option></select></div>
           <div class="field"><label for="voice">Locución</label><select id="voice"><option value="professional">Locución profesional</option><option value="neural" selected>Locución neuronal</option><option value="none">Sin locución</option></select></div>
@@ -72,7 +72,7 @@ details.panel{padding:0}summary{cursor:pointer;font-weight:680;list-style:none;p
         </div>
       </section>
       <section class="panel">
-        <div class="section-head"><span class="v3d-stage section-icon v3d-calc-icon" data-model="books" aria-hidden="true"><img class="v3d-fallback" src="../images/device3d/books.png" alt="" decoding="async" loading="lazy"></span><div><h2>Recursos complementarios</h2><p>Indica cuántas unidades necesitas de cada recurso.</p></div></div>
+        <div class="section-head"><span class="v3d-stage section-icon v3d-calc-icon" data-model="books" aria-hidden="true"><img class="v3d-fallback" src="../images/device3d/books.webp" alt="" decoding="async" loading="lazy"></span><div><h2>Recursos complementarios</h2><p>Indica cuántas unidades necesitas de cada recurso.</p></div></div>
         <div class="resource-list">
           <div class="resource"><label for="diagnostic">Evaluación diagnóstica</label><input id="diagnostic" type="number" min="0" step="1" value="0" inputmode="numeric"></div>
           <div class="resource"><label for="finalExam">Evaluación final</label><input id="finalExam" type="number" min="0" step="1" value="0" inputmode="numeric"></div>
@@ -82,7 +82,7 @@ details.panel{padding:0}summary{cursor:pointer;font-weight:680;list-style:none;p
         </div>
       </section>
       <section class="panel">
-        <div class="section-head"><span class="v3d-stage section-icon v3d-calc-icon" data-model="layers" aria-hidden="true"><img class="v3d-fallback" src="../images/device3d/layers.png" alt="" decoding="async" loading="lazy"></span><div><h2>Módulos SENCE</h2><p>Agrega los recursos asociados a cada módulo.</p></div></div>
+        <div class="section-head"><span class="v3d-stage section-icon v3d-calc-icon" data-model="layers" aria-hidden="true"><img class="v3d-fallback" src="../images/device3d/layers.webp" alt="" decoding="async" loading="lazy"></span><div><h2>Módulos SENCE</h2><p>Agrega los recursos asociados a cada módulo.</p></div></div>
         <div class="sence-line"><div class="field"><label for="modules">Número de módulos</label><select id="modules"><option value="0">Sin módulos SENCE</option><option value="2">2 módulos</option><option value="3">3 módulos</option><option value="4">4 módulos</option><option value="5">5 módulos</option><option value="6">6 módulos</option><option value="7">7 módulos</option><option value="8">8 módulos</option><option value="9">9 módulos</option><option value="10">10 módulos</option></select></div><p>Cada módulo incluye 1 SCORM, 2 actividades, 1 evaluación y 1 resumen modular.</p></div>
         <div class="module-counts" id="moduleCounts" hidden></div>
       </section>
@@ -95,6 +95,6 @@ details.panel{padding:0}summary{cursor:pointer;font-weight:680;list-style:none;p
   </div>
   <footer class="foot">Vircoon · Estimación de desarrollo de contenidos digitales</footer>
 </div></main>
-<script type="module" src="./client.js"></script>
-<script src="../js/vircoon-ambient-sections.js"></script><script src="../js/vircoon-pointer.js"></script><script type="module" src="../js/vircoon-original3d.js?v=5"></script></body>
+<script type="module" src="./client.js?v=perf1"></script>
+<script src="../js/vircoon-ambient-sections.js"></script><script src="../js/vircoon-pointer.js"></script><script type="module" src="../js/vircoon-original3d.js?v=8"></script></body>
 </html>

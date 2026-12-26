@@ -34,6 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (maxWidth && !shouldWrap) rotatingWord.style.width = `${maxWidth}px`;
     rotatingWord.innerHTML = `<span class="rotating-word-current">${rotatingWords[0]}</span>`;
     window.setInterval(() => {
+      if(document.hidden || !rotatingWord.getClientRects().length) return;
       const current = rotatingWord.querySelector('.rotating-word-current');
       if (!current) return;
       rotatingWordIndex = (rotatingWordIndex + 1) % rotatingWords.length;
@@ -67,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
       zoomOverlay.classList.remove('open');
       zoomOverlay.setAttribute('aria-hidden', 'true');
       zoomVideo.pause();
-      window.setTimeout(() => zoomVideo.removeAttribute('src'), 260);
+      window.setTimeout(() => { if(!zoomOverlay.classList.contains('open')){zoomVideo.removeAttribute('src');zoomVideo.load();} }, 260);
     };
     projectVideos.forEach(video => {
       const notebook=video.closest('.project-notebook');
@@ -77,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       video.addEventListener('click', event => {
         event.preventDefault();
-        const source = video.currentSrc || video.querySelector("source")?.getAttribute("src");
+        const source = video.currentSrc || video.querySelector("source")?.getAttribute("src") || video.querySelector("source")?.dataset.src;
         if (!source) return;
         zoomVideo.src = source;
         zoomVideo.muted = true;
@@ -110,6 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
       trustTrack.style.transform = 'translateX(-' + (trustIndex * itemWidth) + 'px)';
     };
     window.setInterval(() => {
+      if(document.hidden || !trustCarousel.getClientRects().length) return;
       const maxTrustIndex = Math.max(0, trustItems.length - getVisibleTrustItems());
       trustIndex = trustIndex === maxTrustIndex ? 0 : trustIndex + 1;
       updateTrustCarousel();

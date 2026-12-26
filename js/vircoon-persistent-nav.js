@@ -91,6 +91,7 @@
     function hideOriginal(){
       if(shellActive)return;
       shellActive=true;root.dataset.vircoonShell='active';
+      document.dispatchEvent(new Event('vircoon:suspend'));
       // Hide only the old page content. The header, its listeners and toggle stay mounted.
       originalParts.forEach(el=>{el.inert=true;el.hidden=true;el.style.display='none';});
       document.querySelectorAll('.video-zoom-overlay,.modal').forEach(el=>{if(!el.closest('main'))el.style.display='none';});
@@ -141,13 +142,29 @@
           if(token!==serial)return;
           frame.classList.add('is-visible');active=frame;pending=null;delete root.dataset.vircoonShellLoading;
           if(previous){previous.setAttribute('aria-hidden','true');previous.inert=true;}
-          setTimeout(()=>{if(previous&&previous!==active)previous.remove();hideOriginal();},motion.matches?0:280);
+          setTimeout(()=>{if(previous&&previous!==active){try{previous.contentDocument?.dispatchEvent(new previous.contentWindow.Event('vircoon:suspend'));}catch(_){}previous.remove();}hideOriginal();},motion.matches?0:280);
           frame.addEventListener('mouseenter',()=>document.querySelector('.vircoon-pointer-mark')?.classList.remove('is-visible','is-pressed'));
         }));
       },{once:true});
       timer=setTimeout(fail,18000);
       document.body.appendChild(frame);
     }
+    // Hover/focus predicts the next route; preload only its small HTML, with a delay.
+    const prefetched=new Set();let hintTimer;
+    function hint(event){
+      const a=event.target.closest?.('a[href]');if(!a)return;
+      let url;try{url=clean(a.href)}catch(_){return}
+      if(!valid(url)||samePage(current,url)||navigator.connection?.saveData)return;
+      url.searchParams.set(EMBED,'1');url.hash='';
+      if(prefetched.has(url.href)||prefetched.size>=5)return;
+      clearTimeout(hintTimer);hintTimer=setTimeout(()=>{
+        if(prefetched.has(url.href))return;prefetched.add(url.href);
+        const link=document.createElement('link');link.rel='prefetch';link.as='document';link.href=url.href;document.head.append(link);
+      },180);
+    }
+    header.addEventListener('pointerover',hint,{passive:true});
+    header.addEventListener('focusin',hint);
+    header.addEventListener('pointerout',()=>clearTimeout(hintTimer),{passive:true});
     window.VircoonShell={navigate};
     history.replaceState({...(history.state||{}),vircoonShell:true,scroll:window.scrollY},'',current.href);
     document.addEventListener('click',event=>{

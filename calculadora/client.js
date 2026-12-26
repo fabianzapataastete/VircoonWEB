@@ -2,13 +2,15 @@ const $=id=>document.getElementById(id);
 const money=n=>new Intl.NumberFormat("es-CL",{style:"currency",currency:"CLP",maximumFractionDigits:0}).format(n);
 const dec=n=>new Intl.NumberFormat("es-CL",{maximumFractionDigits:3}).format(n);
 const colors=["#087f77","#24e6d3","#06283a","#50cce8","#0c5465","#69c6c0","#b9dddd"];
+let estimateController;
+function cancelEstimate(){estimateController?.abort();estimateController=null;}
 let timer,sequence=0,ready=false,client=null,saving=false;
 function status(message="",error=false){$("status").textContent=message;$("status").hidden=!message;$("status").classList.toggle("error",error);}
-async function api(action,data){
-  const r=await fetch("/api/vircoon?action="+action,data===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+async function api(action,data,signal){
+  const r=await fetch("/api/vircoon?action="+action,data===undefined?{signal}:{signal,method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
   const d=await r.json();if(!r.ok)throw Object.assign(new Error(d.error||"No se pudo conectar."),{status:r.status});return d;
 }
-function clearDraft(){clearTimeout(timer);sequence++;$("configuration").reset();$("quantity").value=0;syncDevelopment();$("quoteRef").textContent="";$("quoteRef").hidden=true;$("print").disabled=true;$("costList").replaceChildren();$("breakdown").replaceChildren();$("moduleCounts").replaceChildren();$("moduleCounts").hidden=true;for(const id of ["total","subtotal","iva","grandTotal"])$(id).textContent=money(0);for(const id of ["pages","minutes"])$(id).textContent="0";$("printInfo").textContent="";}
+function clearDraft(){cancelEstimate();clearTimeout(timer);sequence++;$("configuration").reset();$("quantity").value=0;syncDevelopment();$("quoteRef").textContent="";$("quoteRef").hidden=true;$("print").disabled=true;$("costList").replaceChildren();$("breakdown").replaceChildren();$("moduleCounts").replaceChildren();$("moduleCounts").hidden=true;for(const id of ["total","subtotal","iva","grandTotal"])$(id).textContent=money(0);for(const id of ["pages","minutes"])$(id).textContent="0";$("printInfo").textContent="";}
 function showGate(){ready=false;client=null;clearDraft();for(const id of ["clientName","clientEmail","clientInitials"])$(id).textContent="";$("leadForm").reset();$("calculator").hidden=true;$("gate").hidden=false;}
 function showCalculator(info){if(!info?.id)throw new Error("No se pudo identificar la sesión. Actualiza la página.");client=info;clearDraft();$("clientName").textContent="Hola, "+info.first_name+" "+info.last_name;$("clientEmail").textContent=info.email;$("clientInitials").textContent=(Array.from(info.first_name||"")[0]||"")+(Array.from(info.last_name||"")[0]||"");ready=true;$("gate").hidden=true;$("calculator").hidden=false;syncDevelopment();refresh();}
 function sessionError(e){if(e.status===401||e.status===409)showGate();status(e.message,true);}
@@ -47,11 +49,13 @@ function render(d){
 }
 async function refresh(){
   if(!ready||saving)return;
+  cancelEstimate();const controller=new AbortController();estimateController=controller;
   const ticket=++sequence;$("print").disabled=true;$("quoteRef").hidden=true;
-  try{const d=await api("calculate",inputs());if(ticket!==sequence)return;render(d);status();}
-  catch(e){if(ticket!==sequence)return;sessionError(e);}
+  try{const d=await api("calculate",inputs(),controller.signal);if(ticket!==sequence)return;render(d);status();}
+  catch(e){if(e.name==="AbortError"||ticket!==sequence)return;sessionError(e);}
+  finally{if(estimateController===controller)estimateController=null;}
 }
-function schedule(){if(!ready||saving)return;syncDevelopment();clearTimeout(timer);sequence++;$("print").disabled=true;$("quoteRef").hidden=true;timer=setTimeout(refresh,180);}
+function schedule(){if(!ready||saving)return;syncDevelopment();cancelEstimate();clearTimeout(timer);sequence++;$("print").disabled=true;$("quoteRef").hidden=true;timer=setTimeout(refresh,180);}
 $("leadForm").addEventListener("submit",async e=>{
   e.preventDefault();const form=e.currentTarget,btn=$("accessButton");btn.disabled=true;btn.textContent="Registrando…";
   const f=new FormData(form),d=Object.fromEntries(f);d.privacy=f.has("privacy");d.marketing=f.has("marketing");
@@ -64,14 +68,14 @@ $("configuration").addEventListener("submit",e=>e.preventDefault());$("configura
 $("configuration").addEventListener("change",e=>{if(e.target.type==="number"){const n=Number(e.target.value);e.target.value=Number.isFinite(n)?Math.max(0,Math.floor(n)):0;}schedule();});
 $("reset").onclick=()=>{if(!ready||saving)return;clearDraft();refresh();$("quantity").focus();};
 $("changeUser").onclick=async()=>{if(!ready||saving||!confirm("¿Cambiar usuario? Se limpiará esta estimación. Las cotizaciones guardadas no se eliminarán."))return;
-  saving=true;clearTimeout(timer);sequence++;$("reset").disabled=true;$("changeUser").disabled=true;$("print").disabled=true;
+  saving=true;cancelEstimate();clearTimeout(timer);sequence++;$("reset").disabled=true;$("changeUser").disabled=true;$("print").disabled=true;
   try{await api("lead-logout",{});showGate();status();$("gate").querySelector("input")?.focus();}
   catch(e){status(e.message,true);}
   finally{saving=false;$("reset").disabled=false;$("changeUser").disabled=false;if(ready)refresh();}
 };
 $("print").onclick=async()=>{
   if(!ready||saving)return;
-  clearTimeout(timer);const ticket=++sequence;const btn=$("print"),draft=inputs();saving=true;btn.disabled=true;btn.textContent="Guardando.";$("reset").disabled=true;$("changeUser").disabled=true;
+  cancelEstimate();clearTimeout(timer);const ticket=++sequence;const btn=$("print"),draft=inputs();saving=true;btn.disabled=true;btn.textContent="Guardando.";$("reset").disabled=true;$("changeUser").disabled=true;
   const fields=[...$("configuration").querySelectorAll("input,select")],previous=fields.map(el=>el.disabled);fields.forEach(el=>el.disabled=true);
   try{const d=await api("save-quote",draft);if(ticket!==sequence)return;render(d);$("quoteRef").textContent="Cotización guardada · "+d.id.slice(0,8).toUpperCase();$("quoteRef").hidden=false;status();window.print();}
   catch(e){sessionError(e);}

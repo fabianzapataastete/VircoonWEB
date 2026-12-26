@@ -79,7 +79,7 @@ html[data-vircoon-page=diagnostic] .topbar .vircoon-theme-toggle{margin-left:aut
  }
  html[data-vircoon-theme=dark][data-vircoon-page=site] .site-header .brand img,
  html[data-vircoon-theme=dark][data-vircoon-page=resources] .site-header__logo,
- html[data-vircoon-theme=dark][data-vircoon-page=calculator] .top .brand img{content:url("../images/LogoVircoonByN.png")}
+ html[data-vircoon-theme=dark][data-vircoon-page=calculator] .top .brand img{content:url("../images/LogoVircoonByN.webp")}
  html[data-vircoon-theme=dark] .site-header .nav-lms{background:linear-gradient(145deg,#1c4e58,#12333e);color:#8df4e5;border-color:#26786f}
  html[data-vircoon-theme=dark] .site-header .nav-lms:hover{background:#24e6d3;color:#06283a}
  html[data-vircoon-theme=dark] .site-header .nav-cta,

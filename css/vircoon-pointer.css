@@ -6,7 +6,7 @@
 .vircoon-pointer-mark.is-visible{opacity:.84}
 .vircoon-pointer-mark::before{
  content:"";position:absolute;inset:0;
- background:url("../images/vircoon-logo.png") no-repeat left center;background-size:80px auto;
+ background:url("../images/vircoon-logo.webp") no-repeat left center;background-size:80px auto;
  filter:drop-shadow(0 1px 2px #09293860);
  transition:transform .18s ease,filter .2s ease;
 }
