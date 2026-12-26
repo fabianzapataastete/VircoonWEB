@@ -1,0 +1,17 @@
+/* Shell: elevated checkout, with a reversible entrance and exit. */
+html.vircoon-checkout-active{overflow:hidden}
+dialog.vircoon-checkout-drawer{position:fixed!important;inset:10px 10px 10px auto!important;margin:0!important;padding:0!important;width:min(640px,calc(100vw - 20px))!important;max-width:none!important;height:calc(100dvh - 20px)!important;max-height:none!important;overflow:hidden!important;border:1px solid #8bc3c7!important;border-radius:20px!important;background:#f7fbfb!important;box-shadow:-32px 12px 92px #001c3a65,0 14px 42px #031d3540,0 0 0 1px #fff6!important;isolation:isolate}
+dialog.vircoon-checkout-drawer[open]{animation:vircoon-checkout-in .42s cubic-bezier(.17,.82,.27,1) both}
+dialog.vircoon-checkout-drawer::backdrop{background:rgba(2,24,37,.36);backdrop-filter:blur(2px);animation:vircoon-checkout-fade-in .4s both}
+dialog.vircoon-checkout-drawer.is-closing{animation:vircoon-checkout-out .42s cubic-bezier(.17,.82,.27,1) both;pointer-events:none}
+dialog.vircoon-checkout-drawer.is-closing::backdrop{animation:vircoon-checkout-fade-out .4s both}
+.vircoon-checkout-frame{display:block;width:100%;height:100%;border:0;background:#f7fbfb}
+.vircoon-checkout-close{position:absolute;z-index:2;top:20px;right:24px;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid #ffffff45;background:#ffffff16;color:white;font:28px/1 Arial,Helvetica,sans-serif;cursor:pointer;transition:background .18s}
+.vircoon-checkout-close:hover{background:#ffffff35}.vircoon-checkout-close:focus-visible{outline:3px solid #24e6d3;outline-offset:3px}.vircoon-checkout-close:disabled{opacity:.35;cursor:wait}
+html[data-vircoon-theme=dark] dialog.vircoon-checkout-drawer{background:#0b2734!important;border-color:#376472!important}
+@keyframes vircoon-checkout-in{from{transform:translateX(105%);opacity:.75}to{transform:translateX(0);opacity:1}}
+@keyframes vircoon-checkout-out{from{transform:translateX(0);opacity:1}to{transform:translateX(105%);opacity:.75}}
+@keyframes vircoon-checkout-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes vircoon-checkout-fade-out{from{opacity:1}to{opacity:0}}
+@media(max-width:600px){dialog.vircoon-checkout-drawer{inset:0!important;width:100vw!important;height:100dvh!important;border:0!important;border-radius:0!important}.vircoon-checkout-close{top:16px;right:17px}}
+@media(prefers-reduced-motion:reduce){dialog.vircoon-checkout-drawer[open],dialog.vircoon-checkout-drawer::backdrop{animation:none!important}}
