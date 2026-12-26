@@ -214,11 +214,13 @@
 
     /* Local multipage navigation: no AJAX substitution, preserving page scripts
        and history, and excluding the calculator and diagnostic platform. */
+    const nativeNavigation=('onpageswap' in window)&&('onpagereveal' in window);
+    const setNavHeight=()=>{const header=document.querySelector('header.site-header');if(header)root.style.setProperty('--vircoon-nav-height',Math.round(header.getBoundingClientRect().height)+'px');};setNavHeight();window.addEventListener('resize',setNavHeight,{passive:true});
     const veil=document.createElement("div");
     veil.className="cinematic-transition";veil.setAttribute("aria-hidden","true");
     document.body.append(veil);
     try{
-      if(sessionStorage.getItem("vircoon-cinematic-nav")==="1"&&!reduced()){
+      if(sessionStorage.getItem("vircoon-cinematic-nav")==="1"&&!reduced()&&!nativeNavigation){
         sessionStorage.removeItem("vircoon-cinematic-nav");
         document.body.classList.add("cinematic-arriving");
         window.setTimeout(()=>document.body.classList.remove("cinematic-arriving"),350);
@@ -227,7 +229,7 @@
     const mainPages = new Set(["index.html","servicios.html","proyectos.html","contacto.html"]);
     let leaving=false;
     document.addEventListener("click",event=>{
-      if(reduced()||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+      if(nativeNavigation||reduced()||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
       const anchor=event.target.closest("a[href]");
       if(!anchor||anchor.target||anchor.download||anchor.getAttribute("href").startsWith("#"))return;
       const raw=anchor.getAttribute("href");

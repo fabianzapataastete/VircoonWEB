@@ -70,6 +70,11 @@ document.addEventListener('DOMContentLoaded', () => {
       window.setTimeout(() => zoomVideo.removeAttribute('src'), 260);
     };
     projectVideos.forEach(video => {
+      const notebook=video.closest('.project-notebook');
+      if(notebook){
+        notebook.addEventListener('keydown',event=>{if(event.target===notebook&&(event.key==='Enter'||event.key===' ')){event.preventDefault();video.click();}});
+        notebook.addEventListener('click',event=>{if(event.target===notebook)video.click();});
+      }
       video.addEventListener('click', event => {
         event.preventDefault();
         const source = video.currentSrc || video.querySelector("source")?.getAttribute("src");

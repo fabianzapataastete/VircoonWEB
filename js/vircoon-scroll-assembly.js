@@ -1,6 +1,7 @@
 /* Scroll-linked assembly for symmetric card rows. Responsive and reversible. */
 (function(){
  "use strict";
+ const refined=document.documentElement.hasAttribute("data-original-3d");
  const reduce=matchMedia("(prefers-reduced-motion: reduce)");
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
  const smoothstep=t=>t*t*(3-2*t);
@@ -34,7 +35,7 @@
      const dt=lastTime?clamp(time-lastTime,8,48):16;
      lastTime=time;
      // Exponential damping follows the scrollbar, but removes abrupt wheel steps.
-     const damping=1-Math.exp(-dt/92);
+     const damping=1-Math.exp(-dt/(refined?145:92));
      let settling=false;
      const vh=innerHeight,vw=innerWidth,head=header?.getBoundingClientRect().height||0;
      const changes=[];
@@ -53,7 +54,7 @@
          const enterEnd=Math.min(enterStart-45,Math.max(head+24,Math.min(vh*.45,vh-row.height-32)));
          const exitStart=Math.min(enterEnd-26,head+54);
          const exitEnd=Math.min(exitStart-45,head-row.height*.92);
-         const distance=clamp(vw*.155,80,285);
+         const distance=refined?clamp(vw*.105,50,155):clamp(vw*.155,80,285);
          const entering=smoothstep(clamp((enterStart-rowTop)/(enterStart-enterEnd),0,1));
          const exiting=smoothstep(clamp((exitStart-rowTop)/(exitStart-exitEnd),0,1));
          const focusInside=row.cards.some(card=>card.contains(document.activeElement));
@@ -68,10 +69,10 @@
            state.set(card,progress);
            const side=n>1?(i-(n-1)/2)/((n-1)/2):0;
            const lateral=Math.abs(side);
-           const fromScale=n===1?.88:.57+.24*lateral;
+           const fromScale=refined?(n===1?.94:.84+.09*lateral):(n===1?.88:.57+.24*lateral);
            const remaining=1-progress;
            const y=n===1?(rowTop<exitStart?-24:24)*remaining:0;
-           changes.push({card,progress,x:n>1?side*distance*remaining:0,y,scale:1-(1-fromScale)*remaining,opacity:.12+.88*clamp(progress*1.25,0,1)});
+           changes.push({card,progress,x:n>1?side*distance*remaining:0,y,scale:1-(1-fromScale)*remaining,opacity:refined?(.54+.46*clamp(progress*1.12,0,1)):(.12+.88*clamp(progress*1.25,0,1))});
        });
        });
      });

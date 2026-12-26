@@ -1,0 +1,28 @@
+/* Original Vircoon: preserve the existing design. Only the 3D artworks change. */
+html[data-original-3d=true] .v3d-stage{position:relative;isolation:isolate;overflow:visible}
+html[data-original-3d=true] .v3d-stage>.v3d-fallback,html[data-original-3d=true] .v3d-stage>.v3d-canvas{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0;max-width:none;max-height:none;pointer-events:none;transition:opacity .45s ease}
+html[data-original-3d=true] .v3d-stage>.v3d-canvas{opacity:0}
+html[data-original-3d=true] .v3d-stage.v3d-live>.v3d-canvas{opacity:1}
+html[data-original-3d=true] .v3d-stage.v3d-live>.v3d-fallback{opacity:0}
+/* Preserve the hero image, video, brand, text and background untouched. */
+/* The featured Excel product gets a dimensional laptop with the actual screenshot. */
+html[data-original-3d=true] .product-teaser::after{display:none!important}
+html[data-original-3d=true] .product-teaser>.v3d-product-art{position:absolute;right:clamp(20px,3.6vw,70px);top:50%;transform:translateY(-50%);width:min(48vw,760px);aspect-ratio:1.58;z-index:2;min-width:0;filter:drop-shadow(0 20px 27px #06283a21);height:auto}
+html[data-original-3d=true] .product-teaser>.v3d-product-art>.v3d-fallback{width:133%;left:-16.5%;max-width:none;height:100%}
+/* Original glass service cards, with larger graphics instead of flat GIF icons. */
+html[data-original-3d=true] .capability-card .card-top .v3d-card-icon{width:clamp(83px,6.2vw,105px);height:clamp(83px,6.2vw,105px);padding:0;flex:0 0 auto;overflow:hidden}
+html[data-original-3d=true] .v3d-card-icon>.v3d-fallback{padding:2px;transform:none;filter:none}
+html[data-original-3d=true] .v3d-card-icon>.v3d-canvas{padding:1px}
+/* Original layouts, connected lines and explanations of both infographics remain. */
+html[data-original-3d=true] .info-flow .info-visual.v3d-stage{overflow:hidden}
+html[data-original-3d=true] .info-flow .info-visual.v3d-stage>.info-illustration.v3d-fallback{width:100%;height:100%;max-width:none;filter:none;transform:none!important}
+html[data-original-3d=true] .info-flow .info-visual.v3d-stage>.v3d-canvas{border-radius:inherit}
+html[data-original-3d=true] .info-anatomy .v3d-core-art{aspect-ratio:1.17;max-height:clamp(180px,42vh,360px);width:min(100%,425px);height:auto;transform:none!important;filter:drop-shadow(0 14px 20px #00182053);flex-shrink:0}
+html[data-original-3d=true] .info-anatomy .v3d-core-art>.v3d-fallback{width:120%;left:-10%;height:100%}
+html[data-original-3d=true] .info-fit-tight.info-anatomy .v3d-core-art{max-height:245px}
+html[data-original-3d=true] .info-fit-critical.info-anatomy .v3d-core-art{max-height:195px}
+@media(max-width:1100px){html[data-original-3d=true] .info-anatomy .v3d-core-art{width:min(66%,350px)}}
+@media(max-width:900px){html[data-original-3d=true] .product-teaser>.v3d-product-art{position:relative;inset:auto;top:auto;right:auto;transform:none;align-self:center;max-width:660px;width:100%;margin-top:8px;aspect-ratio:1.60}}
+@media(max-width:540px){html[data-original-3d=true] .info-anatomy .v3d-core-art{width:min(95%,340px)}html[data-original-3d=true] .capability-card .card-top .v3d-card-icon{width:86px;height:86px}}
+@media(prefers-reduced-motion:reduce){html[data-original-3d=true] .v3d-stage>.v3d-canvas{display:none!important}html[data-original-3d=true] .v3d-stage>.v3d-fallback{opacity:1!important;transition:none!important}}
+@media print{html[data-original-3d=true] .v3d-stage>.v3d-canvas{display:none!important}html[data-original-3d=true] .v3d-stage>.v3d-fallback{opacity:1!important}}
