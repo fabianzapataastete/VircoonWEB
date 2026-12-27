@@ -1,0 +1,63 @@
+/* Retratos ilustrativos en los testimonios: conservamos el carrusel y el texto HTML. */
+html[data-vircoon-page=site] .testimonial-card[data-portrait],
+html[data-vircoon-theme=dark][data-vircoon-page=site] .testimonial-card[data-portrait]{
+  position:relative; isolation:isolate; overflow:hidden;
+  background:#082632; color:#fff; border-color:rgba(116,168,180,.26);
+  padding:clamp(15px,1.5vw,22px); min-height:285px;
+  box-shadow:0 14px 35px rgba(6,40,58,.14);
+}
+.testimonial-card[data-portrait] .testimonial-portrait{
+  position:absolute; inset:0; z-index:-1; pointer-events:none;
+}
+.testimonial-card[data-portrait] .testimonial-portrait::before{
+  content:""; position:absolute; right:0; top:0; height:100%;
+  aspect-ratio:1; max-width:100%;
+  background-image:url('../images/testimonios-retratos.png');
+  background-size:300% 200%;
+  background-position:var(--portrait-x,0%) var(--portrait-y,0%);
+  background-repeat:no-repeat;
+}
+.testimonial-card[data-portrait] .testimonial-portrait::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(90deg,#082632 0%,rgba(8,38,50,.97) 14%,rgba(8,38,50,.88) 35%,rgba(8,38,50,.70) 52%,rgba(8,38,50,.26) 67%,rgba(8,38,50,0) 83%);
+}
+.testimonial-card[data-portrait="maria"]{--portrait-x:0%;--portrait-y:0%}
+.testimonial-card[data-portrait="carlos"]{--portrait-x:50%;--portrait-y:0%}
+.testimonial-card[data-portrait="paula"]{--portrait-x:100%;--portrait-y:0%}
+.testimonial-card[data-portrait="andres"]{--portrait-x:0%;--portrait-y:100%}
+.testimonial-card[data-portrait="constanza"]{--portrait-x:50%;--portrait-y:100%}
+html[data-vircoon-page=site] .testimonial-card[data-portrait]::before{
+  position:relative; z-index:1; flex:none; width:43px; height:4px;
+  background:#e8765e; border-radius:3px; margin-bottom:11px;
+}
+html[data-vircoon-page=site] .testimonial-card[data-portrait] p,
+html[data-vircoon-theme=dark][data-vircoon-page=site] .testimonial-card[data-portrait] p{
+  position:relative; color:#fff; width:66%;
+  font-size:clamp(14px,1.05vw,16px); line-height:1.39; font-weight:600;
+  text-shadow:0 1px 5px #082632; margin:0 auto auto 0;
+}
+html[data-vircoon-page=site] .testimonial-card[data-portrait]>div{
+  position:relative; width:66%; margin-top:12px;
+}
+html[data-vircoon-page=site] .testimonial-card[data-portrait] strong,
+html[data-vircoon-theme=dark][data-vircoon-page=site] .testimonial-card[data-portrait] strong{
+  color:#fff; font-size:14px; margin-bottom:5px; text-shadow:0 1px 5px #082632;
+}
+html[data-vircoon-page=site] .testimonial-card[data-portrait]>div>span,
+html[data-vircoon-theme=dark][data-vircoon-page=site] .testimonial-card[data-portrait]>div>span{
+  color:#e1edf0; font-size:12px; line-height:1.35; font-weight:500; text-shadow:0 1px 5px #082632;
+}
+.testimonial-disclosure{font-size:12px;color:var(--muted);margin:8px 0 0}
+@media(max-width:600px){
+  html[data-vircoon-page=site] .testimonial-card[data-portrait]{
+    min-height:300px; padding:18px;
+  }
+  html[data-vircoon-page=site] .testimonial-card[data-portrait] p{font-size:15px;width:65%}
+}
+
+
+/* Formato compacto, centrado: tres tarjetas conservando el carrusel original. */
+@media(min-width:1001px){.testimonials-section .testimonial-viewport,.testimonials-section .testimonials-top,.testimonials-section .testimonial-disclosure{max-width:1160px;margin-left:auto;margin-right:auto}}
+
+/* Retrato individual de Constanza, en tres cuartos, sonriendo a la cámara. */
+.testimonial-card[data-portrait="constanza"] .testimonial-portrait::before{background-image:url('../images/testimonio-constanza-sonrisa.png');background-size:cover;background-position:center;}
