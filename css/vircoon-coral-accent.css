@@ -1,0 +1,116 @@
+/* Vircoon: warm coral micro-accents, deliberately independent of the base theme. */
+:root{
+  --vc-coral:#e8765e;
+  --vc-coral-ink:#b34f3e;
+  --vc-coral-light:#ffa28f;
+  --vc-coral-text:var(--vc-coral-ink);
+}
+html[data-vircoon-theme=dark]{--vc-coral-text:var(--vc-coral-light)}
+/* Only the existing final word above the portrait, and one word of the featured product. */
+.hero-stage .tag-two .hero-word-accent{
+  color:var(--vc-coral-light);
+  background:linear-gradient(105deg,#fff3ed 0%,#ffb5a3 45%,#ff9d86 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 5px rgba(232,118,94,.18));
+}
+.product-teaser .vircoon-coral-word{color:var(--vc-coral-light)}
+/* One existing arrow in the service cards; other arrows only on interaction. */
+html[data-vircoon-page=site] .capability-card:nth-child(2) .card-top>span,
+html[data-vircoon-page=site] .capability-card:hover .card-top>span,
+html[data-vircoon-page=site] .capability-card:focus-within .card-top>span{
+  color:var(--vc-coral-text);
+  border-color:rgba(232,118,94,.38);
+}
+html[data-vircoon-theme=dark][data-vircoon-page=site] .capability-card:nth-child(2) .card-top>span,
+html[data-vircoon-theme=dark][data-vircoon-page=site] .capability-card:hover .card-top>span,
+html[data-vircoon-theme=dark][data-vircoon-page=site] .capability-card:focus-within .card-top>span{color:var(--vc-coral-light)}
+/* Keep the glass surfaces; warm only the fine outline on direct interaction. */
+html[data-vircoon-page=site] .services-grid .service-card:hover,
+html[data-vircoon-page=site] .services-grid .service-card:focus-within,
+html[data-vircoon-page=site] .resource-card:hover,
+html[data-vircoon-page=site] .resource-card:focus-within{border-color:rgba(232,118,94,.45)}
+/* A few existing text and label accents, without adding new elements. */
+html[data-vircoon-page=site] #simulador-excel .project-copy>small,
+html[data-vircoon-theme=dark][data-vircoon-page=site] #simulador-excel .project-copy>small,
+html[data-vircoon-page=site] .contact-details>div:first-child>small,
+html[data-vircoon-theme=dark][data-vircoon-page=site] .contact-details>div:first-child>small{color:var(--vc-coral-text)}
+.gate-intro h1 em{color:var(--vc-coral-text)}
+/* Acento coral reforzado: reemplaza el turquesa decorativo, no los fondos ni las acciones. */
+html[data-vircoon-page=site] :is(.hero h1 em,.page-hero h1 em,.contact-intro h1 em,.rotating-word,.project-copy>small,.service-card>small,.product-branch .product-subtitle),
+html[data-vircoon-theme=dark][data-vircoon-page=site] :is(.hero h1 em,.page-hero h1 em,.contact-intro h1 em,.rotating-word,.project-copy>small,.service-card>small,.product-branch .product-subtitle){
+  color:var(--vc-coral-text);
+}
+html[data-vircoon-page=resources] :is(.rotating-word-wrap,.rotating-word,.resource-kicker,.eyebrow,.preview-slide .slide-number,.preview-point span:first-child),
+html[data-vircoon-theme=dark][data-vircoon-page=resources] :is(.rotating-word-wrap,.rotating-word,.resource-kicker,.eyebrow,.preview-slide .slide-number,.preview-point span:first-child){
+  color:var(--vc-coral-text);
+}
+/* Cifras y palabras destacadas sobre superficies que siempre son oscuras. */
+.hero-stage .tag-one b{color:var(--vc-coral-light);text-shadow:0 2px 7px #00212e,0 0 20px rgba(232,118,94,.25)}
+.stats-grid strong,.process li b,.branch-publish b,.info-core-label strong,.info-node-icon{color:var(--vc-coral-light)}
+.product-teaser-link span{color:var(--vc-coral-light)}
+/* Rayas existentes: titulares, testimonios, enlaces y avance de lectura. */
+html[data-vircoon-page] .eyebrow>span,
+html[data-vircoon-page=site] .product-showcase .product-copy>.eyebrow>span,
+html[data-vircoon-page=diagnostic] .eyebrow::before,
+.testimonial-card:before{background:var(--vc-coral)}
+.testimonial-card:before{box-shadow:0 3px 8px rgba(232,118,94,.23)}
+.product-teaser-link{border-bottom-color:var(--vc-coral)}
+.cinematic-scroll-progress>span{background:linear-gradient(90deg,#ffab95,#cf654e);box-shadow:0 0 10px rgba(232,118,94,.48)}
+/* Las tarjetas conservan su vidrio original, con una luz coral al pasar el mouse. */
+html[data-vircoon-page=site] .capability-card .card-top>span,
+html[data-vircoon-theme=dark][data-vircoon-page=site] .capability-card .card-top>span{color:var(--vc-coral-text);border-color:rgba(232,118,94,.35)}
+html[data-vircoon-page=site] .capability-grid .capability-card:hover,
+html[data-vircoon-page=site] .services-grid .service-card:hover,
+html[data-vircoon-page=site] .testimonial-card:hover{border-color:rgba(232,118,94,.55)}
+.cinematic-card::before{background:radial-gradient(ellipse 245px 210px at var(--card-x,50%) var(--card-y,50%),rgba(232,118,94,.18),rgba(232,118,94,.055) 42%,transparent 75%)}
+.stats-grid>.cinematic-card::before{background:radial-gradient(ellipse 230px 200px at var(--card-x,50%) var(--card-y,50%),rgba(255,162,143,.19),transparent 72%)}
+/* Conectores de las dos infografías, sin cambiar las figuras o sus animaciones. */
+.info-flow-line,html[data-vircoon-theme=dark] .info-flow-line{background:rgba(232,118,94,.27)}
+.info-flow-line>span{background:linear-gradient(90deg,#ffc2b1,#e8765e,#bd5542)}
+.info-flow-line>i{background:#ffa28f;box-shadow:0 0 0 5px #e8765e2f,0 0 15px #e8765e}
+.info-step-index,html[data-vircoon-theme=dark] .info-step-index{color:var(--vc-coral-text)}
+.info-anatomy .info-connections-base{stroke:#d28b7b}
+.info-anatomy .info-connections-live{stroke:#ffad99;filter:drop-shadow(0 0 4px #e8765e)}
+html[data-vircoon-page=site] footer .footer-nav a:hover,
+html[data-vircoon-page=site] footer .footer-nav a[aria-current=page]{color:var(--vc-coral-light)}
+/* Alternancia de superficies en Proyectos: el simulador es una sección oscura
+   en ambos temas. Luz petróleo detrás del notebook para conservar su silueta. */
+html[data-vircoon-page=site] #simulador-excel{
+  --vc-coral-text:var(--vc-coral-light);
+  background:radial-gradient(ellipse at 76% 48%,#22515b 0%,transparent 63%),
+             linear-gradient(115deg,#062431 0%,#0b3342 65%,#0b2836 100%);
+  color:#f5fafb;
+}
+html[data-vircoon-theme=dark][data-vircoon-page=site] #simulador-excel{
+  background:radial-gradient(ellipse at 76% 48%,#1a414c 0%,transparent 63%),
+             linear-gradient(115deg,#051c27 0%,#0a2c39 65%,#081f2c 100%);
+}
+html[data-vircoon-page=site] #simulador-excel .project-row{border-bottom-color:rgba(193,220,225,.16)}
+html[data-vircoon-page=site] #simulador-excel .project-copy h2{color:#f5fafb}
+html[data-vircoon-page=site] #simulador-excel .project-copy p{color:#c6dbe0}
+html[data-vircoon-page=site] #simulador-excel .project-copy>small{color:var(--vc-coral-light)}
+html[data-vircoon-page=site] #simulador-excel .project-copy b{
+  color:#e1f0f2;
+  background:linear-gradient(145deg,rgba(58,99,109,.48),rgba(13,44,55,.75));
+  border-color:rgba(173,219,216,.3);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.12),0 4px 12px rgba(0,0,0,.12);
+}
+html[data-vircoon-page=site] #simulador-excel .project-copy a{color:#fff;border-bottom-color:var(--vc-coral)}
+html[data-vircoon-page=site] #simulador-excel .project-copy a span{color:var(--vc-coral-light)}
+html[data-vircoon-page=site] #simulador-excel .project-copy a:hover{color:var(--vc-coral-light)}
+/* Photographic subjects keep their original color. Coral belongs to the UI,
+   never to skin, clothes or the pixels of full-bleed video footage. */
+.hero-stage>img.hero-person,.page-hero-image>img{
+  opacity:1;
+  mix-blend-mode:normal;
+}
+.hero-stage>img.hero-person{filter:drop-shadow(0 24px 34px rgba(0,0,0,.35))}
+.page-hero-image>img{filter:drop-shadow(0 22px 24px rgba(6,40,58,.18))}
+.hero-background-video{filter:brightness(.78)}
+.stats-background-video{filter:brightness(.62)}
+.video-band video{filter:brightness(.72)}
+/* Full-screen video remains behind the original darkness/readability layer;
+   do not draw the colored mesh over people in the footage. */
+.stats-band>.cinematic-section-ambient,.video-band>.cinematic-section-ambient{display:none}

@@ -5,15 +5,15 @@
   function init(){
     const reduced=matchMedia("(prefers-reduced-motion: reduce)");
     if(!("IntersectionObserver" in window))return;
-    const mode=document.body.dataset.vircoonAmbient; const sections=Array.from(document.querySelectorAll(mode==="shell"?"main":"main section:not(.hero):not(.cta-panel):not(.trust-strip):not(.vircoon-infographic), main .cinematic-cta-shell"));
+    const mode=document.body.dataset.vircoonAmbient; const sections=Array.from(document.querySelectorAll(mode==="shell"?"main":"main section:not(.hero):not(.cta-panel):not(.trust-strip):not(.vircoon-infographic):not(.stats-band):not(.video-band), main .cinematic-cta-shell"));
     if(!sections.length)return;
     const states=new Map(), active=new Set();
     let frame=0, last=0;
     const desktop=()=>innerWidth>660;
     const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
     const palette = {
-      light: ["rgba(9,123,141,0)","rgba(9,144,155,.18)","rgba(16,181,177,.42)","rgba(16,137,161,.25)","rgba(9,123,141,0)"],
-      dark: ["rgba(38,237,217,0)","rgba(38,237,217,.24)","rgba(94,255,234,.47)","rgba(59,210,238,.25)","rgba(38,237,217,0)"]
+      light: ["rgba(232,118,94,0)","rgba(198,86,64,.23)","rgba(232,118,94,.49)","rgba(211,98,76,.29)","rgba(232,118,94,0)"],
+      dark: ["rgba(255,162,143,0)","rgba(232,118,94,.29)","rgba(255,162,143,.55)","rgba(237,133,111,.30)","rgba(255,162,143,0)"]
     };
     function resize(s){
       const r=s.canvas.getBoundingClientRect();
@@ -31,7 +31,7 @@
       if(!w||!h)return;
       const t=now*.00031+s.index*1.75;
       ctx.clearRect(0,0,w,h);
-      const colors=palette[s.dark?"dark":"light"];
+      const colors=palette[(s.dark||document.documentElement.dataset.vircoonTheme==="dark")?"dark":"light"];
       const mobile=!desktop();
       const cta=s.el.classList.contains("cinematic-cta-shell"); const bands=cta?2:Math.max(1,Math.ceil(h/740));
       const sh=h/bands;
@@ -84,7 +84,7 @@
           const px=w*(.09+u*.82);
           const py=anchor+Math.sin(u*Math.PI*2+phase*.4)*amplitude*.35-u*amplitude*.42+Math.sin(i*4.2+phase)*amplitude*.18;
           const a=(Math.sin(u*Math.PI)*.38+.14).toFixed(2);
-          ctx.fillStyle=s.dark?"rgba(104,255,232,"+a+")":"rgba(13,157,159,"+a+")";
+          ctx.fillStyle=s.dark?"rgba(255,162,143,"+a+")":"rgba(202,90,68,"+a+")";
           ctx.beginPath();ctx.arc(px,py,i%4===0?2.0:1.1,0,Math.PI*2);ctx.fill();
         }
       }
@@ -112,7 +112,7 @@
       canvas.setAttribute("aria-hidden","true");
       const ctx=canvas.getContext("2d",{alpha:true});
       if(!ctx)return null;
-      const dark=el.matches(".stats-band,.video-band,.process,.product-teaser");
+      const dark=el.matches(".stats-band,.video-band,.process,.product-teaser,#simulador-excel");
       el.classList.add("cinematic-ambient-section");
       if(el.matches(".stats-band,.video-band"))el.classList.add("ambient-over-video");
       el.prepend(canvas);

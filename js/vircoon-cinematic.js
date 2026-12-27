@@ -102,11 +102,11 @@
       /* The line bundle follows a deliberately asymmetrical S-form, rather than
          a random star field. The fade keeps it behind the readable areas. */
       const gradient=ctx.createLinearGradient(0,0,w*.83,h*.45);
-      gradient.addColorStop(0,"rgba(21,143,158,0.015)");
-      gradient.addColorStop(.18,"rgba(21,160,169,0.13)");
-      gradient.addColorStop(.43,"rgba(35,204,193,0.40)");
-      gradient.addColorStop(.69,"rgba(14,153,180,0.18)");
-      gradient.addColorStop(1,"rgba(14,153,180,0)");
+      gradient.addColorStop(0,"rgba(232,118,94,0.015)");
+      gradient.addColorStop(.18,"rgba(198,86,64,0.19)");
+      gradient.addColorStop(.43,"rgba(232,118,94,0.49)");
+      gradient.addColorStop(.69,"rgba(212,108,87,0.24)");
+      gradient.addColorStop(1,"rgba(232,118,94,0)");
       ctx.strokeStyle=gradient;
       for(let i=0;i<count;i++){
         const k=i/(count-1)-.5;
@@ -133,7 +133,7 @@
         const xx=w*(.06+v*.53);
         const yy=baseY+h*(.10*Math.sin(v*Math.PI*2+t*.55)-.34*v)+Math.sin(i*3.5+t)*h*.035;
         const alpha=(Math.sin(v*Math.PI)*.33+.08);
-        ctx.fillStyle="rgba(8,168,166,"+alpha.toFixed(2)+")";
+        ctx.fillStyle="rgba(202,90,68,"+alpha.toFixed(2)+")";
         ctx.beginPath();ctx.arc(xx,yy,i%3===0?2.2:1.1,0,Math.PI*2);ctx.fill();
       }
     }

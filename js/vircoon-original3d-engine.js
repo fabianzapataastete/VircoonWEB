@@ -36,6 +36,23 @@ function createView(s,gltf){
   const rim=new THREE.DirectionalLight(s.key==='excel'?0xd8eeff:0xacffff,s.key==='excel'?1.15:1.7);rim.position.set(3,4,-3);scene.add(rim);
   const fill=new THREE.DirectionalLight(0xffffff,0.65);fill.position.set(2,1,5);scene.add(fill);
   const root=gltf.scene;
+  // Warm coral: selected details, keeping the main material and geometry intact.
+  // The original meshes, textures, lights and movements remain untouched.
+  const coralParts={
+    books:['Book spine.001'],
+    camera:['Shutter','Precision optical element'],
+    controller:['Action button.002','Action button.003'],
+    multimedia:['Editing clip 0','Ivory play symbol'],
+    calculator:['Rubber calculator key.015']
+  };
+  const normalize=name=>name.toLowerCase().replace(/[^a-z0-9]/g,'');
+  const accents=coralParts[s.key]?.map(normalize);
+  if(accents)root.traverse(o=>{
+    if(!o.isMesh||!accents.includes(normalize(o.name))||!o.material||Array.isArray(o.material)||!o.material.color||o.material.map)return;
+    o.material=o.material.clone();
+    o.material.color.setHex(0xe8765e);
+  });
+
   // Screens use the real Vircoon texture without tint or extra lighting.
   root.traverse(o=>{if(!o.isMesh)return;const m=o.material;if(m && !Array.isArray(m)&&m.name?.includes('Original screenshot')){const tex=m.map||m.emissiveMap;if(tex){if(s.key==='excel')tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());o.material=new THREE.MeshBasicMaterial({map:tex,toneMapped:false,side:THREE.DoubleSide});const video=s.el.querySelector('[data-v3d-video],.v3d-video-source');if(video instanceof HTMLVideoElement){const swap=()=>{if(retired||s.videoTexture)return;const vt=new THREE.VideoTexture(video);vt.colorSpace=THREE.SRGBColorSpace;vt.flipY=false;vt.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());s.videoTexture=vt;o.material.map=vt;o.material.needsUpdate=true;s.dirty=true;schedule();};if(video.readyState>=2)swap();else video.addEventListener('loadeddata',swap,{once:true});}}}});
   root.updateMatrixWorld(true);const box=new THREE.Box3().setFromObject(root),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
