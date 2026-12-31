@@ -37,13 +37,21 @@ function createView(s,gltf){
   const fill=new THREE.DirectionalLight(0xffffff,0.65);fill.position.set(2,1,5);scene.add(fill);
   const root=gltf.scene;
   // Warm coral: selected details, keeping the main material and geometry intact.
-  // The original meshes, textures, lights and movements remain untouched.
+  // Selected accent surfaces only; keep meshes, screenshot textures and movement untouched.
   const coralParts={
-    books:['Book spine.001'],
+    books:['Book cover','Book spine'],
     camera:['Shutter','Precision optical element'],
     controller:['Action button.002','Action button.003'],
     multimedia:['Editing clip 0','Ivory play symbol'],
-    calculator:['Rubber calculator key.015']
+    calculator:['Rubber calculator key.015'],
+    document:['Validation medallion'],
+    layers:['Layered design architecture.001'],
+    chart:['Results indicator.002'],
+    contact:['Message seal'],
+    intelligence:['Neural network node.003'],
+    core:['Middle layer'],
+    experience:['Chamfered front rim'],
+    excel:['Fine polished display edge']
   };
   const normalize=name=>name.toLowerCase().replace(/[^a-z0-9]/g,'');
   const accents=coralParts[s.key]?.map(normalize);
@@ -60,7 +68,7 @@ function createView(s,gltf){
   root.position.sub(center);const pivot=new THREE.Group();pivot.add(root);scene.add(pivot);
   const shadow=new THREE.Mesh(new THREE.PlaneGeometry(Math.max(size.x*1.25,1),Math.max(size.z*1.3,.8)),new THREE.MeshBasicMaterial({map:shadowMap,transparent:true,opacity:.83,depthWrite:false,side:THREE.DoubleSide}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-size.y/2-.035;scene.add(shadow);
   const featured=s.el.classList.contains('project-notebook');const camera=s.key==='excel'?new THREE.PerspectiveCamera(featured?24:27,1,.04,100):new THREE.OrthographicCamera(-1,1,1,-1,.01,100);
-  const front=s.key==='excel'||s.key==='core'||s.key==='experience';
+  const front=s.key==='excel'||s.key==='core'||s.key==='experience'||s.key==='instructional';
   const dir=front?(s.key==='excel'?(featured?new THREE.Vector3(.18,1.18,6):new THREE.Vector3(.30,1.74,6)):new THREE.Vector3(1.5,1.9,6)):(s.key==='multimedia'?new THREE.Vector3(2,1.9,6):new THREE.Vector3(3.2,2.8,5.3));
   camera.position.copy(dir.normalize().multiplyScalar(Math.max(8,size.length()*2)));camera.lookAt(0,0,0);camera.updateMatrixWorld(true);
   // Fit the original model's projected bounding box, with space for smooth rotations.
@@ -119,7 +127,7 @@ function render(s,t,dt){
     s.pivot.rotation.set(excel?clamp(tilt,-.09,.09):laptop?clamp(tilt,-.034,.034):tilt,excel?clamp(turn,-.32,.32):laptop?clamp(turn,-.09,.09):turn,0);
     s.pivot.position.y=Math.sin(phase*.84)*(excel?.024:laptop?.012:.025);
   }
-  const aspect=w/h,pad=s.key==='excel'?1.11:s.key==='core'?1.09:1.14,hh=Math.max(s.pSize.y,s.pSize.x/aspect)*pad/2;
+  const aspect=w/h,pad=s.key==='excel'?1.11:s.key==='core'?1.09:s.key==='instructional'?1.06:1.14,hh=Math.max(s.pSize.y,s.pSize.x/aspect)*pad/2;
   if(s.lensPoints){
     if(s.lensAspect!==aspect){
       const tan=Math.tan(THREE.MathUtils.degToRad(s.camera.fov/2))*(featuredVideo?.97:.94);

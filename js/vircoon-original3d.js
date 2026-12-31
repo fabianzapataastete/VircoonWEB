@@ -4,7 +4,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let started=false,retired=false,observer;
 function start(){
   if(started||retired||reduced.matches||!stages.length)return;
-  started=true;observer?.disconnect();import('./vircoon-original3d-engine.js?v=3').catch(()=>{});
+  started=true;observer?.disconnect();import('./vircoon-original3d-engine.js?v=6').catch(()=>{});
 }
 if('IntersectionObserver' in window){
   observer=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))start();},{rootMargin:'500px 0px'});
