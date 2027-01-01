@@ -57,7 +57,7 @@ html[data-vircoon-embed=true] .addie-scroll-anchor{scroll-margin-top:0}
 .addie-intro .addie-float-left{left:0;top:34%;transform:translate3d(calc(var(--addie-x)*.55),calc(var(--addie-y)*.45),25px) rotateY(15deg) rotateZ(-5deg);animation:addieFloat 5s ease-in-out infinite alternate,addieCardInLeft .95s cubic-bezier(.2,.7,.2,1) both}
 .addie-intro .addie-float-right{right:0;top:44%;transform:translate3d(calc(var(--addie-x)*-.5),calc(var(--addie-y)*.5),32px) rotateY(-15deg) rotateZ(4deg);animation:addieFloat 5.8s ease-in-out infinite alternate,addieCardInRight 1.15s cubic-bezier(.2,.7,.2,1) both}
 .addie-float:after{content:"";position:absolute;left:2%;right:2%;top:0;height:1px;background:linear-gradient(90deg,transparent,#c4ddff75,transparent);pointer-events:none}
-.addie-intro .addie-model{display:grid;place-items:center;pointer-events:none;transition:opacity .5s ease}.addie-intro .addie-model img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 18px #98baff30)}
+.addie-intro .addie-model{display:grid;place-items:center;pointer-events:none;transition:none}.addie-intro .addie-model img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 18px #98baff30)}
 .addie-intro .addie-stage.has-addie-webgl .addie-model{opacity:0}
 .addie-render{position:absolute;left:17%;right:17%;top:22%;bottom:16%;pointer-events:none;z-index:2;opacity:0;transition:none;filter:drop-shadow(0 12px 24px #050d2077)}
 .addie-stage.has-addie-webgl .addie-render{opacity:1}.addie-render canvas{width:100%;height:100%;display:block;object-fit:contain}
@@ -118,3 +118,10 @@ html[data-vircoon-embed=true] .addie-scroll-anchor{scroll-margin-top:0}
 .addie-intro .addie-primary{background:linear-gradient(135deg,#ffd0bd 0%,#ff9d85 26%,#ff8471 70%,#ef7265 100%);border-color:#ffded1;box-shadow:inset 0 1px 2px #ffffff9a,inset 0 -1px 1px #c9564d65,0 11px 27px #f7846c47;position:relative;overflow:hidden}
 .addie-intro .addie-primary:after{content:"";position:absolute;left:8%;right:8%;top:0;height:1px;background:linear-gradient(90deg,transparent,#fff9,transparent);pointer-events:none}
 .addie-intro .addie-progress{background:#c2ddff23;box-shadow:inset 0 1px 1px #ffffff24}.addie-intro .addie-progress i{background:linear-gradient(90deg,#ef7665,#ffb6a4,#ffdccd);box-shadow:0 0 7px #ff9b8d65}
+/* Keep raster backups out of successful WebGL sessions from the first paint. */
+html[data-addie-boot=loading] .addie-intro .addie-model,
+html[data-addie-boot=live] .addie-intro .addie-model,
+.addie-intro .addie-stage.has-addie-webgl .addie-model{visibility:hidden;opacity:0;transition:none!important}
+html[data-addie-boot=loading] .addie-stage.has-addie-platform .addie-render{opacity:1}
+html[data-addie-boot=fallback] .addie-intro .addie-model{visibility:visible!important;opacity:1!important;transition:none!important}
+html[data-addie-boot=fallback] .addie-intro .addie-render{opacity:0!important}

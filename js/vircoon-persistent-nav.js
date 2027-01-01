@@ -167,7 +167,7 @@
     // Predict the next page and warm only its first 3D asset, not the entire site.
     const prefetched=new Set(),assetHints=new Set();let hintTimer;
     function hintAsset(path,rel){const href=new URL(path,base).href;if(assetHints.has(href))return;assetHints.add(href);const link=document.createElement('link');link.rel=rel;link.href=href;document.head.append(link);}
-    function warmRoute(url){if(motion.matches||navigator.connection?.saveData||/^(slow-)?2g$/.test(navigator.connection?.effectiveType||''))return;const home=url.pathname===base.pathname;const model=home?'document':url.pathname.endsWith('/servicios/')?'instructional':url.pathname.endsWith('/proyectos/')?'excel-studio':url.pathname.endsWith('/contacto/')?'contact':'document';hintAsset(home?'js/vircoon-addie-3d.js?v=4':'js/vircoon-original3d-engine.js?v=7','modulepreload');hintAsset('assets/models/'+model+'.glb','prefetch');}
+    function warmRoute(url){if(motion.matches||navigator.connection?.saveData||/^(slow-)?2g$/.test(navigator.connection?.effectiveType||''))return;const home=url.pathname===base.pathname;const model=home?'addie-analysis':url.pathname.endsWith('/servicios/')?'instructional':url.pathname.endsWith('/proyectos/')?'excel-studio':url.pathname.endsWith('/contacto/')?'contact':'document';hintAsset(home?'js/vircoon-addie-3d.js?v=6':'js/vircoon-original3d-engine.js?v=7','modulepreload');hintAsset('assets/models/'+model+'.glb','prefetch');}
     function hint(event){
       const a=event.target.closest?.('a[href]');if(!a)return;
       let url;try{url=clean(a.href)}catch(_){return}
