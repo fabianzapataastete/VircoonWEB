@@ -1,6 +1,6 @@
 /* Original Vircoon: preserve the existing design. Only the 3D artworks change. */
 html[data-original-3d=true] .v3d-stage{position:relative;isolation:isolate;overflow:visible}
-html[data-original-3d=true] .v3d-stage>.v3d-fallback,html[data-original-3d=true] .v3d-stage>.v3d-canvas{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0;max-width:none;max-height:none;pointer-events:none;transition:opacity .45s ease}
+html[data-original-3d=true] .v3d-stage>.v3d-fallback,html[data-original-3d=true] .v3d-stage>.v3d-canvas{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0;max-width:none;max-height:none;pointer-events:none;transition:none}
 html[data-original-3d=true] .v3d-stage>.v3d-canvas{opacity:0}
 html[data-original-3d=true] .v3d-stage.v3d-live>.v3d-canvas{opacity:1}
 html[data-original-3d=true] .v3d-stage.v3d-live>.v3d-fallback{opacity:0}

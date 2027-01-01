@@ -151,7 +151,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const gap = parseFloat(getComputedStyle(testimonialTrack).gap) || 0;
       const width = (parseFloat(getComputedStyle(testimonialCards[0]).width) || testimonialCards[0].offsetWidth) + gap;
       testimonialTrack.style.transition = animate && !reduceMotion.matches ? '' : 'none';
-      testimonialTrack.style.transform = 'translate3d(' + (-(cloneCount + index) * width) + 'px,0,0)';
+      const offset = -(cloneCount + index) * width;
+      const pixelRatio = window.devicePixelRatio || 1;
+      const alignedOffset = Math.round(offset * pixelRatio) / pixelRatio;
+      testimonialTrack.style.transform = 'translateX(' + alignedOffset + 'px)';
       if (!animate) { void testimonialTrack.offsetWidth; testimonialTrack.style.transition = ''; }
       testimonialPrev.disabled = length <= getVisible();
       testimonialNext.disabled = length <= getVisible();

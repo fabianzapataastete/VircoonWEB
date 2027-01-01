@@ -138,19 +138,31 @@
         scrollChild(frame,url,scroll);
         // Set the frame title for assistive technology, then fade only the content.
         frame.title=document.title;frame.removeAttribute('aria-hidden');frame.removeAttribute('tabindex');
-        requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        // Give above-the-fold models a short, bounded opportunity to finish their first frame.
+        // Keep the previous page visible rather than showing a flash of the static model.
+        const revealDeadline=performance.now()+400;
+        function revealWhenReady(){
+          if(token!==serial||pending!==frame)return;
+          if(!motion.matches&&!navigator.connection?.saveData&&!/^(slow-)?2g$/.test(navigator.connection?.effectiveType||'')&&performance.now()<revealDeadline){
+            try{const doc=frame.contentDocument,view=frame.contentWindow.innerHeight;const waiting=[...doc.querySelectorAll('.v3d-stage[data-model],.addie-stage')].some(el=>{const r=el.getBoundingClientRect();return r.width>1&&r.height>1&&r.bottom>0&&r.top<view&&!el.classList.contains('v3d-live')&&!el.classList.contains('has-addie-webgl');});if(waiting){requestAnimationFrame(revealWhenReady);return;}}catch(_){}
+          }
+          requestAnimationFrame(()=>requestAnimationFrame(()=>{
           if(token!==serial)return;
           frame.classList.add('is-visible');active=frame;pending=null;delete root.dataset.vircoonShellLoading;
           if(previous){previous.setAttribute('aria-hidden','true');previous.inert=true;}
           setTimeout(()=>{if(previous&&previous!==active){try{previous.contentDocument?.dispatchEvent(new previous.contentWindow.Event('vircoon:suspend'));}catch(_){}previous.remove();}hideOriginal();},motion.matches?0:280);
           frame.addEventListener('mouseenter',()=>document.querySelector('.vircoon-pointer-mark')?.classList.remove('is-visible','is-pressed'));
-        }));
+          }));
+        }
+        revealWhenReady();
       },{once:true});
       timer=setTimeout(fail,18000);
       document.body.appendChild(frame);
     }
-    // Hover/focus predicts the next route; preload only its small HTML, with a delay.
-    const prefetched=new Set();let hintTimer;
+    // Predict the next page and warm only its first 3D asset, not the entire site.
+    const prefetched=new Set(),assetHints=new Set();let hintTimer;
+    function hintAsset(path,rel){const href=new URL(path,base).href;if(assetHints.has(href))return;assetHints.add(href);const link=document.createElement('link');link.rel=rel;link.href=href;document.head.append(link);}
+    function warmRoute(url){if(motion.matches||navigator.connection?.saveData||/^(slow-)?2g$/.test(navigator.connection?.effectiveType||''))return;const home=url.pathname===base.pathname||url.pathname.endsWith('/index.html')&&!url.pathname.includes('/recursos/');const model=home?'document':url.pathname.endsWith('/servicios.html')?'instructional':url.pathname.endsWith('/proyectos.html')?'excel-studio':url.pathname.endsWith('/contacto.html')?'contact':'document';hintAsset(home?'js/vircoon-addie-3d.js?v=4':'js/vircoon-original3d-engine.js?v=7','modulepreload');hintAsset('assets/models/'+model+'.glb','prefetch');}
     function hint(event){
       const a=event.target.closest?.('a[href]');if(!a)return;
       let url;try{url=clean(a.href)}catch(_){return}
@@ -159,7 +171,7 @@
       if(prefetched.has(url.href)||prefetched.size>=5)return;
       clearTimeout(hintTimer);hintTimer=setTimeout(()=>{
         if(prefetched.has(url.href))return;prefetched.add(url.href);
-        const link=document.createElement('link');link.rel='prefetch';link.as='document';link.href=url.href;document.head.append(link);
+        const link=document.createElement('link');link.rel='prefetch';link.as='document';link.href=url.href;document.head.append(link);warmRoute(url);
       },180);
     }
     header.addEventListener('pointerover',hint,{passive:true});

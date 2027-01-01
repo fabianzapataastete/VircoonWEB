@@ -5,6 +5,9 @@ html[data-vircoon-theme=dark][data-vircoon-page=site] .testimonial-card[data-por
   background:#082632; color:#fff; border-color:rgba(116,168,180,.26);
   padding:clamp(15px,1.5vw,22px); min-height:285px;
   box-shadow:0 14px 35px rgba(6,40,58,.14);
+  /* Evitar el cristal esmerilado en tarjetas con fotografía. */
+  -webkit-backdrop-filter:none!important; backdrop-filter:none!important;
+  backface-visibility:visible;
 }
 .testimonial-card[data-portrait] .testimonial-portrait{
   position:absolute; inset:0; z-index:-1; pointer-events:none;
@@ -16,10 +19,13 @@ html[data-vircoon-theme=dark][data-vircoon-page=site] .testimonial-card[data-por
   background-size:300% 200%;
   background-position:var(--portrait-x,0%) var(--portrait-y,0%);
   background-repeat:no-repeat;
+  /* Contraste óptico leve; no se aplica desenfoque ni capa de cristal a la foto. */
+  filter:contrast(1.055) saturate(1.025);
 }
 .testimonial-card[data-portrait] .testimonial-portrait::after{
   content:""; position:absolute; inset:0;
-  background:linear-gradient(90deg,#082632 0%,rgba(8,38,50,.97) 14%,rgba(8,38,50,.88) 35%,rgba(8,38,50,.70) 52%,rgba(8,38,50,.26) 67%,rgba(8,38,50,0) 83%);
+  /* El degradado protege el texto y desaparece antes del centro del rostro. */
+  background:linear-gradient(90deg,#082632 0%,rgba(8,38,50,.99) 24%,rgba(8,38,50,.88) 39%,rgba(8,38,50,.61) 48%,rgba(8,38,50,.22) 57%,rgba(8,38,50,0) 67%);
 }
 .testimonial-card[data-portrait="maria"]{--portrait-x:0%;--portrait-y:0%}
 .testimonial-card[data-portrait="carlos"]{--portrait-x:50%;--portrait-y:0%}
@@ -34,7 +40,7 @@ html[data-vircoon-page=site] .testimonial-card[data-portrait] p,
 html[data-vircoon-theme=dark][data-vircoon-page=site] .testimonial-card[data-portrait] p{
   position:relative; color:#fff; width:66%;
   font-size:clamp(14px,1.05vw,16px); line-height:1.39; font-weight:600;
-  text-shadow:0 1px 5px #082632; margin:0 auto auto 0;
+  text-shadow:0 1px 3px #082632,0 1px 8px #082632cc; margin:0 auto auto 0;
 }
 html[data-vircoon-page=site] .testimonial-card[data-portrait]>div{
   position:relative; width:66%; margin-top:12px;
@@ -61,3 +67,5 @@ html[data-vircoon-theme=dark][data-vircoon-page=site] .testimonial-card[data-por
 
 /* Retrato individual de Constanza, en tres cuartos, sonriendo a la cámara. */
 .testimonial-card[data-portrait="constanza"] .testimonial-portrait::before{background-image:url('../images/testimonio-constanza-sonrisa.png');background-size:cover;background-position:center;}
+/* Evitar que el carrusel conserve una textura 3D rasterizada en reposo. */
+.testimonials-section .testimonial-track{will-change:auto}

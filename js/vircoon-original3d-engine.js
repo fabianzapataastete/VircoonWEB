@@ -10,7 +10,8 @@ const stages=[...document.querySelectorAll('.v3d-stage[data-model]')];
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const baseURL=new URL('../assets/models/',import.meta.url);
 let retired=false,renderer=null,environment=null,shadowMap=null,frame=0,last=0,failed=false;
-const states=new Map(stages.map((el,index)=>[el,{el,index,visible:false,loading:false,loaded:false,key:el.dataset.model,x:0,y:0,rx:0,ry:0,angle:0,next:0,dirty:true,section:el.closest('.vircoon-infographic'),card:el.closest('.capability-card,.service-card,.resource-card')} ]));
+const constrained=()=>navigator.connection?.saveData||/^(slow-)?2g$/.test(navigator.connection?.effectiveType||'');
+const states=new Map(stages.map((el,index)=>[el,{el,index,visible:false,near:false,loading:false,loaded:false,key:el.dataset.model,x:0,y:0,rx:0,ry:0,angle:0,next:0,dirty:true,section:el.closest('.vircoon-infographic'),card:el.closest('.capability-card,.service-card,.resource-card')} ]));
 const loader=new GLTFLoader();
 
 function initRenderer(){
@@ -106,11 +107,11 @@ function load(s){
 }
 
 function render(s,t,dt){
-  const r=s.el.getBoundingClientRect();if(r.width<2||r.height<2)return;
+  const r=s.el.getBoundingClientRect();if(r.width<2||r.height<2){s.dirty=false;return;}
   // Limit the drawing buffer to a sensible size and reuse one GPU context.
   const featuredVideo=s.el.classList.contains("project-notebook");const dpr=Math.min(devicePixelRatio||1,featuredVideo?1.75:1.5,(featuredVideo?1400:900)/Math.max(r.width,r.height));const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
   if(s.canvas.width!==w||s.canvas.height!==h){s.canvas.width=w;s.canvas.height=h;s.dirty=true;}
-  const running=!s.section||s.section.classList.contains('is-infographic-playing');
+  const running=s.visible&&(!s.section||s.section.classList.contains('is-infographic-playing'));
   dt=clamp(t-(s.lastRender||t-16),8,100);s.lastRender=t;
   if(running){
     // Laptop screens retain an almost frontal product-photography view.
@@ -150,12 +151,16 @@ function tick(t){
     const running=!s.section||s.section.classList.contains('is-infographic-playing');
     if(running||s.dirty||s.wasRunning!==running){active=true;if(t>=s.next){s.next=t+1000/(s.key==='excel'?30:(!fine.matches?22:30));try{render(s,t,dt)}catch(e){s.el.classList.remove('v3d-live');s.visible=false;s.error=true;}}}
   }
+  // Prepare one offscreen frame at a time, only near the viewport.
+  // The real canvas is ready before the user arrives; no idle animation offscreen.
+  const warm=[...states.values()].filter(s=>s.near&&!s.visible&&s.loaded&&s.dirty&&!s.error);
+  if(warm.length){const s=warm[0];try{render(s,t,dt)}catch(e){s.error=true;s.dirty=false;s.el.classList.remove('v3d-live');}if(warm.length>1)active=true;}
   if(active)schedule();
 }
 function schedule(){if(!retired&&!frame&&!failed&&!reduced.matches&&!document.hidden)frame=requestAnimationFrame(tick);}
 if('IntersectionObserver' in window){
-  const preload=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)load(states.get(e.target));}),{rootMargin:'220px 0px'});
-  const visible=new IntersectionObserver(entries=>entries.forEach(e=>{const s=states.get(e.target);s.visible=e.isIntersecting;if(s.visible){load(s);s.dirty=true;schedule();}}),{threshold:.02});
+  const preload=new IntersectionObserver(entries=>entries.forEach(e=>{const s=states.get(e.target);s.near=e.isIntersecting;if(s.near){load(s);schedule();}}),{rootMargin:Math.round(constrained()?220:Math.max(950,innerHeight*1.25))+'px 0px'});
+  const visible=new IntersectionObserver(entries=>entries.forEach(e=>{const s=states.get(e.target);s.visible=e.isIntersecting;if(s.visible){s.lastRender=0;load(s);s.dirty=true;schedule();}}),{threshold:.02});
   stages.forEach(e=>{preload.observe(e);visible.observe(e);});
 }else{states.forEach(s=>{s.visible=true;load(s)});}
 for(const s of states.values()){
@@ -170,7 +175,7 @@ if('MutationObserver' in window){
 }
 window.addEventListener('resize',()=>{states.forEach(s=>s.dirty=true);schedule()},{passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0;last=0;}else schedule()});
-reduced.addEventListener('change',()=>{if(reduced.matches){cancelAnimationFrame(frame);frame=0;states.forEach(s=>s.el.classList.remove('v3d-live'));}else{states.forEach(s=>{if(s.visible)load(s);s.dirty=true});schedule()}});
+reduced.addEventListener('change',()=>{if(reduced.matches){cancelAnimationFrame(frame);frame=0;states.forEach(s=>s.el.classList.remove('v3d-live'));}else{states.forEach(s=>{if(s.visible||s.near)load(s);s.dirty=true});schedule()}});
 
 // Merge compatible, immobile notebook parts with the same material. Preserve the actual
 // screen mesh (VideoTexture), material boundaries, world transforms and normals.
