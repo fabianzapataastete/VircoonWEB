@@ -226,16 +226,14 @@
         window.setTimeout(()=>document.body.classList.remove("cinematic-arriving"),350);
       }
     }catch(_){}
-    const mainPages = new Set(["index.html","servicios.html","proyectos.html","contacto.html"]);
+    const mainPages = new Set(["/","/servicios/","/proyectos/","/contacto/","/recursos/","/index.html","/servicios.html","/proyectos.html","/contacto.html","/recursos/index_recursos.html"]);
     let leaving=false;
     document.addEventListener("click",event=>{
       if(nativeNavigation||reduced()||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
       const anchor=event.target.closest("a[href]");
       if(!anchor||anchor.target||anchor.download||anchor.getAttribute("href").startsWith("#"))return;
-      const raw=anchor.getAttribute("href");
-      if(!/^(?:\.\/)?(?:index|servicios|proyectos|contacto)\.html(?:#.*)?$/i.test(raw))return;
       const url=new URL(anchor.href,location.href);
-      if(!mainPages.has(url.pathname.split("/").pop())||url.pathname===location.pathname)return;
+      if(url.origin!==location.origin||!mainPages.has(url.pathname)||url.pathname===location.pathname)return;
       if(leaving){event.preventDefault();return;}
       leaving=true;event.preventDefault();
       try{sessionStorage.setItem("vircoon-cinematic-nav","1");}catch(_){}

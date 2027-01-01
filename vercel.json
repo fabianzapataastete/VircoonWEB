@@ -130,5 +130,72 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/servicios",
+      "destination": "/servicios/",
+      "permanent": true
+    },
+    {
+      "source": "/servicios.html",
+      "destination": "/servicios/",
+      "permanent": true
+    },
+    {
+      "source": "/servicios/index.html",
+      "destination": "/servicios/",
+      "permanent": true
+    },
+    {
+      "source": "/proyectos",
+      "destination": "/proyectos/",
+      "permanent": true
+    },
+    {
+      "source": "/proyectos.html",
+      "destination": "/proyectos/",
+      "permanent": true
+    },
+    {
+      "source": "/proyectos/index.html",
+      "destination": "/proyectos/",
+      "permanent": true
+    },
+    {
+      "source": "/contacto",
+      "destination": "/contacto/",
+      "permanent": true
+    },
+    {
+      "source": "/contacto.html",
+      "destination": "/contacto/",
+      "permanent": true
+    },
+    {
+      "source": "/contacto/index.html",
+      "destination": "/contacto/",
+      "permanent": true
+    },
+    {
+      "source": "/recursos",
+      "destination": "/recursos/",
+      "permanent": true
+    },
+    {
+      "source": "/recursos/index_recursos.html",
+      "destination": "/recursos/",
+      "permanent": true
+    },
+    {
+      "source": "/recursos/index.html",
+      "destination": "/recursos/",
+      "permanent": true
+    }
   ]
 }

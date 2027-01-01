@@ -2,7 +2,7 @@ const resources = {
   1: {
     title: 'Los 10 Mandamientos de la Capacitación Corporativa',
     description: 'Principios metodológicos para lograr alto impacto, adhesión y retención en tus colaboradores.',
-    fileUrl: 'assets/docs/10-mandamientos-capacitacion-corporativa-efectiva.pdf',
+    fileUrl: '/recursos/assets/docs/10-mandamientos-capacitacion-corporativa-efectiva.pdf',
     filename: '10-mandamientos-capacitacion-corporativa-efectiva.pdf',
     points: [
       'Gamificación con propósito y microlearning de 3 a 5 minutos',
@@ -30,7 +30,7 @@ const resources = {
   2: {
     title: 'Los 5 Formatos de Capacitación más Efectivos para tu Empresa',
     description: 'Guía de selección de recursos digitales según el objetivo de aprendizaje de tu equipo corporativo.',
-    fileUrl: 'assets/docs/5-formatos-capacitacion-empresa.pdf',
+    fileUrl: '/recursos/assets/docs/5-formatos-capacitacion-empresa.pdf',
     filename: '5-formatos-capacitacion-empresa.pdf',
     points: [
       'Cápsulas de Microlearning Interactivo',
@@ -58,7 +58,7 @@ const resources = {
   3: {
     title: 'Kit de 5 Prompts de IA para RRHH y Administración',
     description: 'Instrucciones optimizadas para copiar y pegar en ChatGPT, Claude o Copilot y automatizar tareas operativas de gestión.',
-    fileUrl: 'assets/docs/kit-5-prompts-ia-rrhh-administracion.pdf',
+    fileUrl: '/recursos/assets/docs/kit-5-prompts-ia-rrhh-administracion.pdf',
     filename: 'kit-5-prompts-ia-rrhh-administracion.pdf',
     points: [
       'Análisis de documentos y extracción de puntos clave ejecutivos',

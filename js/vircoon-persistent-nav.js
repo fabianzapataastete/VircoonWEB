@@ -12,9 +12,14 @@
   const tool=/(?:\/)calculadora\/(?:index\.html)?$/i;
   // Resolve all routes against the actual directory of the site's landing page.
   const base=new URL(document.currentScript.src);base.pathname=base.pathname.replace(/js\/vircoon-persistent-nav\.js$/,'');base.search='';base.hash='';
-  const routes=new Set(['index.html','servicios.html','proyectos.html','contacto.html','recursos/index_recursos.html'].map(p=>new URL(p,base).pathname));
-  routes.add(base.pathname);
-  const clean=(value)=>{const u=new URL(value,location.href);u.searchParams.delete(EMBED);return u;};
+  // Normalize both legacy paths and canonical directory URLs to one route identity.
+  const routeAliases=new Map();
+  for(const [page,aliases] of Object.entries({'':['','index.html'],servicios:['servicios','servicios/','servicios.html','servicios/index.html'],proyectos:['proyectos','proyectos/','proyectos.html','proyectos/index.html'],contacto:['contacto','contacto/','contacto.html','contacto/index.html'],recursos:['recursos','recursos/','recursos/index.html','recursos/index_recursos.html']})){
+    const canonical=new URL(page?page+'/':'',base).pathname;
+    aliases.forEach(alias=>routeAliases.set(new URL(alias,base).pathname,canonical));
+  }
+  const routes=new Set(routeAliases.values());
+  const clean=(value)=>{const u=new URL(value,location.href);u.searchParams.delete(EMBED);if(u.origin===base.origin&&routeAliases.has(u.pathname))u.pathname=routeAliases.get(u.pathname);return u;};
   const valid=u=>u.origin===location.origin&&routes.has(u.pathname);
   const samePage=(a,b)=>a.pathname===b.pathname&&a.search===b.search;
   function linkFrom(event){
@@ -59,7 +64,7 @@
     measure();window.addEventListener('resize',measure,{passive:true});
     if('ResizeObserver' in window)new ResizeObserver(measure).observe(header);
     function mark(url){
-      const norm=p=>p===base.pathname?new URL('index.html',base).pathname:p.endsWith('/calculadora/index.html')?p.replace(/index\.html$/,''):p;
+      const norm=p=>routeAliases.get(p)||p;
       header.querySelectorAll('nav a[href]').forEach(a=>{
         const on=norm(new URL(a.href).pathname)===norm(url.pathname);
         a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
@@ -67,7 +72,7 @@
       updateIndicator();
       const nav=header.querySelector('nav');nav?.classList.remove('open');
       const eyebrow=header.querySelector('.site-header__eyebrow'),title=header.querySelector('.site-header__title');
-      if(eyebrow&&title){const isResource=url.pathname.endsWith('/recursos/index_recursos.html');eyebrow.textContent=isResource?'RECURSOS DESCARGABLES':'VIRCOON';title.textContent=isResource?'Kit de recursos para empresas':(nav?.querySelector('a.active')?.textContent.trim()||'Aprendizaje digital');}
+      if(eyebrow&&title){const isResource=url.pathname===new URL('recursos/',base).pathname;eyebrow.textContent=isResource?'RECURSOS DESCARGABLES':'VIRCOON';title.textContent=isResource?'Kit de recursos para empresas':(nav?.querySelector('a.active')?.textContent.trim()||'Aprendizaje digital');}
       header.querySelector('.menu-button')?.setAttribute('aria-expanded','false');
     }
     function saveHistory(){
@@ -162,7 +167,7 @@
     // Predict the next page and warm only its first 3D asset, not the entire site.
     const prefetched=new Set(),assetHints=new Set();let hintTimer;
     function hintAsset(path,rel){const href=new URL(path,base).href;if(assetHints.has(href))return;assetHints.add(href);const link=document.createElement('link');link.rel=rel;link.href=href;document.head.append(link);}
-    function warmRoute(url){if(motion.matches||navigator.connection?.saveData||/^(slow-)?2g$/.test(navigator.connection?.effectiveType||''))return;const home=url.pathname===base.pathname||url.pathname.endsWith('/index.html')&&!url.pathname.includes('/recursos/');const model=home?'document':url.pathname.endsWith('/servicios.html')?'instructional':url.pathname.endsWith('/proyectos.html')?'excel-studio':url.pathname.endsWith('/contacto.html')?'contact':'document';hintAsset(home?'js/vircoon-addie-3d.js?v=4':'js/vircoon-original3d-engine.js?v=7','modulepreload');hintAsset('assets/models/'+model+'.glb','prefetch');}
+    function warmRoute(url){if(motion.matches||navigator.connection?.saveData||/^(slow-)?2g$/.test(navigator.connection?.effectiveType||''))return;const home=url.pathname===base.pathname;const model=home?'document':url.pathname.endsWith('/servicios/')?'instructional':url.pathname.endsWith('/proyectos/')?'excel-studio':url.pathname.endsWith('/contacto/')?'contact':'document';hintAsset(home?'js/vircoon-addie-3d.js?v=4':'js/vircoon-original3d-engine.js?v=7','modulepreload');hintAsset('assets/models/'+model+'.glb','prefetch');}
     function hint(event){
       const a=event.target.closest?.('a[href]');if(!a)return;
       let url;try{url=clean(a.href)}catch(_){return}

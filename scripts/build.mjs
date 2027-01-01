@@ -31,4 +31,9 @@ for(const name of dirs){
   await cp(src,path.join(dist,name),{recursive:true,filter:srcPath=>srcPath===src||allow(path.basename(srcPath))});
 }
 for(const name of pages)await copyFile(path.join(root,name),path.join(dist,name));
+// Canonical routes: the source HTML stays in one place; directory indexes are generated.
+for(const [route,source] of Object.entries({servicios:"servicios.html",proyectos:"proyectos.html",contacto:"contacto.html",recursos:"recursos/index_recursos.html"})){
+  await mkdir(path.join(dist,route),{recursive:true});
+  await copyFile(path.join(root,source),path.join(dist,route,"index.html"));
+}
 console.log("Sitio estático listo en dist/. La API se despliega por separado desde api/vircoon.mjs.");
