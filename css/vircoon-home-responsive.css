@@ -1,0 +1,85 @@
+/* Responsive containment for the two home sections. Keep the approved art and design. */
+.product-teaser > .product-teaser-copy,
+.stats-band > .stats-heading,
+.stats-band > .stats-grid {
+  min-width: 0;
+  max-width: 100%;
+}
+.product-teaser-copy h2,
+.product-teaser-copy p,
+.product-teaser-copy .product-teaser-link {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.product-teaser-copy h2 { max-width: min(100%, 660px); }
+.product-teaser-copy p:not(.eyebrow) { max-width: min(100%, 650px); }
+/* The dark diagonal ends at 47%; reserve clear space before it for the text. */
+@media (min-width: 901px) {
+  html[data-original-3d=true] .product-teaser {
+    display: grid;
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1fr);
+    gap: clamp(24px, 3vw, 56px);
+    align-items: center;
+  }
+  html[data-original-3d=true] .product-teaser > .product-teaser-copy {
+    grid-column: 1;
+    grid-row: 1;
+    z-index: 3;
+  }
+  html[data-original-3d=true] .product-teaser > .v3d-product-art {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
+    width: min(100%, 760px);
+    max-width: 100%;
+    min-width: 0;
+    justify-self: end;
+    align-self: center;
+    margin: 0;
+  }
+  html[data-original-3d=true] .product-teaser > .v3d-product-art > .v3d-fallback {
+    width: 100%;
+    left: 0;
+  }
+  .product-teaser-copy h2 {
+    font-size: clamp(34px, 4.1vw, 62px);
+  }
+  .stats-band {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr);
+    gap: clamp(28px, 4vw, 72px);
+  }
+}
+/* Cards never inherit the intrinsic width of their longest text. */
+.stats-band .stats-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-width: 0;
+}
+.stats-band .stats-grid article {
+  min-width: 0;
+  padding-inline: clamp(12px, 1.35vw, 20px);
+  container-type: inline-size;
+}
+.stats-band .stats-grid span {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  letter-spacing: .045em;
+  font-size: 12px;
+  font-size: clamp(10px, 9cqi, 12px);
+}
+.stats-band .stats-grid strong {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: clamp(29px, min(2.55vw, 28cqi), 48px);
+}
+@media (max-width: 1350px) {
+  .stats-band .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .stats-band .stats-grid { grid-template-columns: minmax(0, 1fr); }
+  .stats-band .stats-grid strong { font-size: clamp(34px, min(8vw, 28cqi), 48px); }
+}
