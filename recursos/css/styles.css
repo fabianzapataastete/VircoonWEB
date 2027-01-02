@@ -76,10 +76,10 @@ img { max-width: 100%; display: block; }
   will-change: transform, opacity;
 }
 .rotating-word.is-leaving {
-  animation: wordDropOut .48s cubic-bezier(.4,0,.2,1) forwards;
+  animation: wordDropOut .48s cubic-bezier(.65,0,.35,1) both;
 }
 .rotating-word.is-entering {
-  animation: wordDropIn .48s cubic-bezier(.4,0,.2,1) forwards;
+  animation: wordDropIn .52s cubic-bezier(.22,1,.36,1) both;
 }
 @keyframes wordDropOut {
   from { transform: translateY(0); opacity: 1; }

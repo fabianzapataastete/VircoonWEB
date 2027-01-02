@@ -32,21 +32,45 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 0);
     sizer.remove();
     if (maxWidth && !shouldWrap) rotatingWord.style.width = `${maxWidth}px`;
-    rotatingWord.innerHTML = `<span class="rotating-word-current">${rotatingWords[0]}</span>`;
-    window.setInterval(() => {
-      if(document.hidden || !rotatingWord.getClientRects().length) return;
-      const current = rotatingWord.querySelector('.rotating-word-current');
-      if (!current) return;
-      rotatingWordIndex = (rotatingWordIndex + 1) % rotatingWords.length;
-      const next = document.createElement('span');
-      next.className = 'rotating-word-next is-entering';
-      next.textContent = rotatingWords[rotatingWordIndex];
-      rotatingWord.appendChild(next);
-      current.classList.add('is-exiting');
-      window.setTimeout(() => {
-        current.remove();
-        next.className = 'rotating-word-current';
-      }, 780);
+    // A single visible text node prevents overlap even if a frame is delayed.
+    const current = document.createElement('span');
+    current.className = 'rotating-word-current';
+    current.textContent = rotatingWords[0];
+    rotatingWord.replaceChildren(current);
+    if (rotatingWords.length < 2) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let changing = false;
+    const finishPhase = (className, animationName) => new Promise(resolve => {
+      let fallback;
+      const finish = () => {
+        clearTimeout(fallback);
+        current.removeEventListener('animationend', onEnd);
+        resolve();
+      };
+      const onEnd = event => {
+        if (event.target === current && event.animationName === animationName) finish();
+      };
+      current.addEventListener('animationend', onEnd);
+      current.classList.add(className);
+      fallback = window.setTimeout(finish, 700);
+    });
+    window.setInterval(async () => {
+      if (changing || document.hidden || !rotatingWord.getClientRects().length) return;
+      const nextIndex = (rotatingWordIndex + 1) % rotatingWords.length;
+      if (motion.matches) {
+        rotatingWordIndex = nextIndex;
+        current.textContent = rotatingWords[rotatingWordIndex];
+        return;
+      }
+      changing = true;
+      await finishPhase('is-exiting', 'word-exit-up');
+      // Keep the outgoing text invisible until the single node is replaced.
+      rotatingWordIndex = nextIndex;
+      current.textContent = rotatingWords[rotatingWordIndex];
+      current.classList.remove('is-exiting');
+      await finishPhase('is-entering', 'word-enter-up');
+      current.classList.remove('is-entering');
+      changing = false;
     }, 4000);
   });
   document.querySelectorAll('.project-video, .zoomable-video').forEach(video => {

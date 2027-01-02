@@ -259,25 +259,37 @@ leadForm.addEventListener('submit', event => {
 
   const words = ['efectivo.', 'humano.', 'atractivo.', 'memorable.'];
   let index = 0;
-  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const changeWord = () => {
-    if (reducedMotion) {
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let changing = false;
+  const finishPhase = (className, animationName) => new Promise(resolve => {
+    let fallback;
+    const finish = () => {
+      clearTimeout(fallback);
+      wordEl.removeEventListener('animationend', onEnd);
+      resolve();
+    };
+    const onEnd = event => {
+      if (event.target === wordEl && event.animationName === animationName) finish();
+    };
+    wordEl.addEventListener('animationend', onEnd);
+    wordEl.classList.add(className);
+    fallback = window.setTimeout(finish, 700);
+  });
+  const changeWord = async () => {
+    if (changing || document.hidden || !wordEl.getClientRects().length) return;
+    if (motion.matches) {
       index = (index + 1) % words.length;
       wordEl.textContent = words[index];
       return;
     }
-
+    changing = true;
+    await finishPhase('is-leaving', 'wordDropOut');
+    index = (index + 1) % words.length;
+    wordEl.textContent = words[index];
+    wordEl.classList.remove('is-leaving');
+    await finishPhase('is-entering', 'wordDropIn');
     wordEl.classList.remove('is-entering');
-    wordEl.classList.add('is-leaving');
-
-    setTimeout(() => {
-      index = (index + 1) % words.length;
-      wordEl.textContent = words[index];
-      wordEl.classList.remove('is-leaving');
-      void wordEl.offsetWidth;
-      wordEl.classList.add('is-entering');
-    }, 480);
+    changing = false;
   };
 
   setInterval(changeWord, 3000);
