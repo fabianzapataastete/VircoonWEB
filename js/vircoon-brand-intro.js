@@ -1,4 +1,4 @@
-/* Brand introduction: once per tab session, opt-in replay for local preview. */
+/* Brand introduction: on each direct landing-page load, including refresh. */
 (()=> {
   const root=document.documentElement;
   if(!root.dataset.vircoonIntro)return;
@@ -8,7 +8,6 @@
   const logo=layer?.querySelector('.vircoon-intro-mark');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let finished=false,exiting=false,timer=0,exitTimer=0;
-  const save=()=>{try{sessionStorage.setItem('vircoon-brand-intro-v1','seen')}catch(_){}};
   function complete(){
     if(finished)return;
     finished=true;clearTimeout(timer);clearTimeout(exitTimer);
@@ -21,7 +20,6 @@
   }
   function dismiss(immediate=false){
     if(finished)return;
-    save();
     if(immediate||root.dataset.vircoonIntro!=='playing'){complete();return}
     if(exiting)return;
     exiting=true;clearTimeout(timer);
@@ -46,7 +44,7 @@
     clearTimeout(imageTimeout);
     if(finished)return;
     if(!root.dataset.vircoonIntro||document.hidden||reduced.matches){complete();return}
-    save();root.dataset.vircoonIntro='playing';
+    root.dataset.vircoonIntro='playing';
     try{skip.focus({preventScroll:true})}catch(_){}
     timer=setTimeout(()=>dismiss(),7020);
   }).catch(()=>{clearTimeout(imageTimeout);complete()});
