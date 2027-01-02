@@ -1,0 +1,228 @@
+/* Short, non-blocking cinematic brand reveal, only on the landing page. */
+.vircoon-brand-intro{display:none}
+html[data-vircoon-intro] .vircoon-brand-intro{
+  display:grid;position:fixed;inset:0;z-index:2147483000;place-items:center;
+  isolation:isolate;overflow:hidden;touch-action:none;overscroll-behavior:contain;
+  color:#123d4c;
+  background:linear-gradient(145deg,rgba(239,250,250,.48),rgba(214,238,241,.38) 60%,rgba(255,216,199,.28));
+  -webkit-backdrop-filter:blur(22px) saturate(1.12);
+  backdrop-filter:blur(22px) saturate(1.12);
+  opacity:1;
+}
+html[data-vircoon-theme=dark][data-vircoon-intro] .vircoon-brand-intro{
+  color:#eefaf8;
+  background:linear-gradient(145deg,rgba(5,22,35,.64),rgba(10,46,60,.53) 65%,rgba(102,57,51,.34));
+}
+.vircoon-brand-intro::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 48% 48%,rgba(255,255,255,.64),transparent 51%),radial-gradient(ellipse at 76% 54%,rgba(64,192,185,.16),transparent 45%);
+}
+html[data-vircoon-theme=dark] .vircoon-brand-intro::before{
+  background:radial-gradient(ellipse at 45% 48%,rgba(70,160,181,.20),transparent 52%),radial-gradient(ellipse at 74% 63%,rgba(255,153,125,.12),transparent 46%);
+}
+.vircoon-intro-stage{
+  position:relative;width:min(76vw,820px);display:grid;place-items:center;
+  perspective:1400px;isolation:isolate;pointer-events:none;
+}
+.vircoon-intro-halo{
+  position:absolute;inset:-46% -13%;z-index:-1;opacity:0;pointer-events:none;
+  background:radial-gradient(ellipse,rgba(255,255,255,.45),rgba(111,199,203,.11) 47%,transparent 70%);
+  transform:scale(.72);
+}
+html[data-vircoon-theme=dark] .vircoon-intro-halo{background:radial-gradient(ellipse,rgba(62,151,173,.27),rgba(78,121,145,.10) 47%,transparent 70%)}
+.vircoon-intro-orbit{
+  position:absolute;inset:-24% -7%;border:1px solid rgba(255,255,255,.50);
+  border-radius:50%;opacity:0;transform:rotate(-11deg) scale(.8);
+  box-shadow:0 0 24px rgba(117,210,210,.20),inset 0 0 18px rgba(255,255,255,.12);
+}
+.vircoon-intro-orbit::after{
+  content:"";position:absolute;inset:9%;border:1px solid rgba(240,139,113,.46);border-radius:50%;
+  transform:rotate(18deg);box-shadow:0 0 16px rgba(255,159,127,.12);
+}
+.vircoon-intro-lockup{
+  position:relative;width:100%;aspect-ratio:2470/724;transform-style:preserve-3d;
+  filter:drop-shadow(0 12px 20px rgba(9,48,60,.15));
+}
+.vircoon-intro-lockup img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  opacity:0;user-select:none;pointer-events:none;
+}
+.vircoon-intro-mark{
+  clip-path:inset(0 67.4% 0 0);transform-origin:16% 50%;
+  transform:translateX(32%) rotateY(-52deg) scale(.66);
+  filter:brightness(1.3) blur(7px);
+}
+.vircoon-intro-word{clip-path:inset(0 67% 27% 32.6%);transform:translateX(2%)}
+.vircoon-intro-tag{clip-path:inset(73% 0 0 32.6%);transform:translateY(9px)}
+html[data-vircoon-theme=dark] .vircoon-intro-word,
+html[data-vircoon-theme=dark] .vircoon-intro-tag{filter:brightness(0) invert(1)}
+.vircoon-intro-sheen{
+  position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(112deg,transparent 34%,rgba(105,240,235,.28) 45%,rgba(255,255,255,.96) 50%,rgba(255,178,149,.48) 55%,transparent 65%);
+  background-size:260% 100%;background-position:100% 50%;
+  -webkit-mask:url('/images/vircoon-logo.webp') center/contain no-repeat;
+  mask:url('/images/vircoon-logo.webp') center/contain no-repeat;mix-blend-mode:screen;
+}
+.vircoon-intro-skip{
+  position:absolute;bottom:max(24px,env(safe-area-inset-bottom));right:max(24px,env(safe-area-inset-right));
+  font:inherit;font-size:12px;font-weight:700;color:inherit;cursor:pointer;
+  border:1px solid rgba(92,139,150,.37);border-radius:999px;
+  background:rgba(255,255,255,.44);padding:10px 17px;opacity:.86;
+}
+html[data-vircoon-theme=dark] .vircoon-intro-skip{background:rgba(15,45,58,.46);border-color:rgba(205,239,243,.26)}
+.vircoon-intro-skip:hover,.vircoon-intro-skip:focus-visible{opacity:1;outline:2px solid currentColor;outline-offset:3px}
+html[data-vircoon-intro=playing] .vircoon-intro-halo{animation:vircoonIntroHalo 1.55s cubic-bezier(.18,.68,.15,1) both}
+html[data-vircoon-intro=playing] .vircoon-intro-orbit{animation:vircoonIntroOrbit 2.65s ease-out both}
+html[data-vircoon-intro=playing] .vircoon-intro-mark{animation:vircoonIntroMark 1.75s cubic-bezier(.19,.69,.2,1) both}
+html[data-vircoon-intro=playing] .vircoon-intro-word{animation:vircoonIntroWord 1.15s .82s cubic-bezier(.2,.75,.2,1) both}
+html[data-vircoon-intro=playing] .vircoon-intro-tag{animation:vircoonIntroTag .70s 1.45s ease-out both}
+html[data-vircoon-intro=playing] .vircoon-intro-sheen{animation:vircoonIntroSheen 1.35s 1.64s ease-in-out both}
+/* Keep the completed mark in place during the glass-to-page transition. */
+html[data-vircoon-intro=exiting] .vircoon-brand-intro{animation:vircoonIntroExit .62s cubic-bezier(.35,0,.18,1) both}
+html[data-vircoon-intro=exiting] .vircoon-intro-halo{opacity:1;transform:none}
+html[data-vircoon-intro=exiting] .vircoon-intro-mark{opacity:1;transform:none;filter:none}
+html[data-vircoon-intro=exiting] .vircoon-intro-word{opacity:1;transform:none;clip-path:inset(0 0 27% 32.6%)}
+html[data-vircoon-intro=exiting] .vircoon-intro-tag{opacity:1;transform:none;clip-path:inset(73% 0 0 32.6%)}
+@keyframes vircoonIntroHalo{to{opacity:1;transform:scale(1)}}
+@keyframes vircoonIntroOrbit{0%{opacity:0;transform:rotate(-21deg) scale(.66)}30%{opacity:.8}75%{opacity:.42}100%{opacity:0;transform:rotate(9deg) scale(1.11)}}
+@keyframes vircoonIntroMark{0%{opacity:0;transform:translateX(30%) rotateY(-58deg) scale(.57);filter:brightness(1.7) blur(9px)}34%{opacity:1;transform:translateX(28%) rotateY(8deg) scale(1.02);filter:brightness(1.1) blur(0)}52%{transform:translateX(23%) rotateY(0) scale(1.03);filter:none}100%{opacity:1;transform:none;filter:none}}
+@keyframes vircoonIntroWord{0%{opacity:0;clip-path:inset(0 67% 27% 32.6%);transform:translateX(3%)}100%{opacity:1;clip-path:inset(0 0 27% 32.6%);transform:none}}
+@keyframes vircoonIntroTag{to{opacity:1;transform:none}}
+@keyframes vircoonIntroSheen{0%{opacity:0;background-position:100% 50%}24%{opacity:.87}75%{opacity:.60}100%{opacity:0;background-position:0 50%}}
+@keyframes vircoonIntroExit{0%{opacity:1;backdrop-filter:blur(22px) saturate(1.12);-webkit-backdrop-filter:blur(22px) saturate(1.12)}100%{opacity:0;backdrop-filter:blur(0) saturate(1);-webkit-backdrop-filter:blur(0) saturate(1)}}
+@media(max-width:760px){
+  .vircoon-intro-stage{width:88vw}
+  .vircoon-intro-skip{bottom:max(18px,env(safe-area-inset-bottom));right:max(16px,env(safe-area-inset-right))}
+}
+@media(prefers-reduced-motion:reduce){html[data-vircoon-intro] .vircoon-brand-intro{display:none!important}}
+
+/* Crystal edition: optically clear glass, polished edges and a longer reveal.
+   Uses the original brand's alpha mask so the emblem and lettering stay exact. */
+html[data-vircoon-intro] .vircoon-brand-intro{
+  background:linear-gradient(135deg,rgba(222,247,246,.25),rgba(237,249,250,.32) 58%,rgba(255,215,196,.19));
+  -webkit-backdrop-filter:blur(16px) saturate(1.22);
+  backdrop-filter:blur(16px) saturate(1.22);
+}
+html[data-vircoon-theme=dark][data-vircoon-intro] .vircoon-brand-intro{
+  background:linear-gradient(135deg,rgba(4,23,34,.53),rgba(9,42,56,.42) 65%,rgba(97,54,43,.25));
+}
+.vircoon-intro-stage{width:min(77vw,850px);perspective:1800px}
+.vircoon-intro-lockup{z-index:2;filter:drop-shadow(0 9px 14px rgba(9,48,60,.16))}
+.vircoon-intro-prism{
+  position:absolute;inset:-27% -8%;z-index:0;pointer-events:none;opacity:0;
+  border:1px solid rgba(255,255,255,.87);border-radius:clamp(22px,3.7vw,53px);
+  transform:rotateY(-35deg) rotateX(14deg) translateY(10px) scale(.82);
+  transform-origin:center;
+  overflow:hidden;
+  background:
+    linear-gradient(130deg,rgba(255,255,255,.48) 0%,rgba(255,255,255,.095) 17%,transparent 42%,rgba(95,198,193,.10) 77%,rgba(255,184,152,.23) 100%),
+    linear-gradient(100deg,rgba(176,223,225,.09),rgba(255,255,255,.06));
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.99),inset 0 -2px 3px rgba(84,162,166,.32),inset 1px 0 6px rgba(255,255,255,.52),0 21px 55px rgba(21,102,115,.15),0 3px 0 rgba(153,211,213,.20),0 8px 18px rgba(12,65,78,.11);
+  -webkit-backdrop-filter:blur(1.5px) contrast(1.05) saturate(1.10);
+  backdrop-filter:blur(1.5px) contrast(1.05) saturate(1.10);
+}
+.vircoon-intro-prism::before{
+  content:"";position:absolute;inset:4px;border:1px solid rgba(255,255,255,.38);border-radius:inherit;
+  box-shadow:inset 0 0 18px rgba(255,255,255,.14);pointer-events:none;
+}
+.vircoon-intro-prism::after{
+  content:"";position:absolute;inset:-15%;opacity:0;
+  background:linear-gradient(115deg,transparent 33%,rgba(209,255,249,.14) 42%,rgba(255,255,255,.70) 49%,rgba(255,192,157,.20) 54%,transparent 64%);
+  transform:translateX(-100%);
+}
+html[data-vircoon-theme=dark] .vircoon-intro-prism{
+  border-color:rgba(196,246,251,.71);
+  background:linear-gradient(130deg,rgba(195,240,247,.22),rgba(159,220,227,.05) 20%,transparent 43%,rgba(68,169,188,.09) 77%,rgba(255,158,121,.17));
+  box-shadow:inset 0 1px 2px rgba(234,253,255,.86),inset 0 -2px 3px rgba(96,191,199,.35),inset 1px 0 6px rgba(200,241,248,.19),0 24px 55px rgba(0,14,25,.40),0 3px 0 rgba(129,203,210,.22);
+}
+.vircoon-intro-crystal{
+  position:absolute;inset:0;opacity:0;pointer-events:none;transform-style:preserve-3d;
+}
+.vircoon-intro-crystal::before,.vircoon-intro-crystal::after{
+  content:"";position:absolute;inset:0;
+  -webkit-mask:url('/images/vircoon-logo.webp') center/contain no-repeat;
+  mask:url('/images/vircoon-logo.webp') center/contain no-repeat;
+}
+.vircoon-intro-crystal::before{
+  background:linear-gradient(146deg,#f7ffffe8 7%,#ccf9ffe0 16%,#307b91ab 37%,#d9ffffc9 42%,#e5f9f44a 52%,#6ac8c6bf 68%,#fff7e6d9 77%,#ec987eab 91%);
+  transform:translate(2px,3px);filter:drop-shadow(0 2px 1px rgba(7,56,69,.28));
+}
+.vircoon-intro-crystal::after{
+  background:
+    linear-gradient(109deg,transparent 28%,rgba(255,255,255,.05) 39%,rgba(255,255,255,.93) 48%,rgba(183,245,241,.45) 52%,rgba(255,189,152,.26) 57%,transparent 65%),
+    linear-gradient(138deg,rgba(255,255,255,.85),rgba(184,243,245,.26) 23%,rgba(25,112,132,.15) 48%,rgba(245,255,255,.55) 67%,rgba(62,152,156,.30) 78%,rgba(255,255,255,.81));
+  background-size:300% 100%,100% 100%;background-position:100% 50%,center;
+  mix-blend-mode:screen;
+}
+.vircoon-intro-crystal-mark{
+  clip-path:inset(0 67.4% 0 0);transform-origin:16% 50%;
+}
+.vircoon-intro-crystal-type{clip-path:inset(0 67% 26% 32.6%)}
+.vircoon-intro-word{clip-path:inset(0 67% 26% 32.6%)}
+.vircoon-intro-orbit{inset:-38% -13%;z-index:-1}
+.vircoon-intro-halo{inset:-53% -15%;z-index:-1}
+.vircoon-intro-sheen{z-index:4;background:linear-gradient(112deg,transparent 30%,rgba(124,245,238,.22) 43%,rgba(255,255,255,.99) 49%,rgba(255,211,176,.46) 53%,transparent 64%);background-size:280% 100%}
+html[data-vircoon-intro=playing] .vircoon-intro-halo{animation:vircoonCrystalHalo 2.2s ease-out both}
+html[data-vircoon-intro=playing] .vircoon-intro-orbit{animation:vircoonCrystalOrbit 5.55s cubic-bezier(.15,.7,.12,1) both}
+html[data-vircoon-intro=playing] .vircoon-intro-prism{animation:vircoonPrismArrival 3.10s .15s cubic-bezier(.18,.74,.18,1) both}
+html[data-vircoon-intro=playing] .vircoon-intro-prism::after{animation:vircoonPrismSweep 3.15s 1.80s ease-in-out both}
+html[data-vircoon-intro=playing] .vircoon-intro-crystal-mark{animation:vircoonCrystalMark 3.65s cubic-bezier(.18,.75,.16,1) both}
+html[data-vircoon-intro=playing] .vircoon-intro-crystal-mark::after,
+html[data-vircoon-intro=playing] .vircoon-intro-crystal-type::after{animation:vircoonCrystalReflection 2.65s .35s ease-out both}
+html[data-vircoon-intro=playing] .vircoon-intro-mark{animation:vircoonCrystalResolve 3.40s cubic-bezier(.18,.71,.17,1) both}
+html[data-vircoon-intro=playing] .vircoon-intro-crystal-type{animation:vircoonCrystalType 2.1s 1.75s cubic-bezier(.18,.72,.2,1) both}
+html[data-vircoon-intro=playing] .vircoon-intro-word{animation:vircoonCrystalWord 1.65s 2.35s cubic-bezier(.2,.75,.2,1) both}
+html[data-vircoon-intro=playing] .vircoon-intro-tag{animation:vircoonIntroTag 1s 3.10s ease-out both}
+html[data-vircoon-intro=playing] .vircoon-intro-sheen{animation:vircoonCrystalSheen 1.95s 3.50s ease-in-out both}
+html[data-vircoon-intro=exiting] .vircoon-intro-prism{opacity:1;transform:none}
+html[data-vircoon-intro=exiting] .vircoon-intro-word{clip-path:inset(0 0 26% 32.6%)}
+html[data-vircoon-intro=exiting] .vircoon-brand-intro{animation:vircoonCrystalExit .95s cubic-bezier(.28,0,.16,1) both}
+html[data-vircoon-intro=exiting] .vircoon-intro-stage{animation:vircoonCrystalLeave .95s cubic-bezier(.28,0,.16,1) both}
+@keyframes vircoonCrystalHalo{0%{opacity:0;transform:scale(.66)}100%{opacity:1;transform:none}}
+@keyframes vircoonCrystalOrbit{0%{opacity:0;transform:rotate(-26deg) scale(.70)}18%{opacity:.84}54%{opacity:.48}100%{opacity:0;transform:rotate(18deg) scale(1.19)}}
+@keyframes vircoonPrismArrival{0%{opacity:0;transform:rotateY(-35deg) rotateX(14deg) translateY(10px) scale(.82)}40%{opacity:.90}100%{opacity:1;transform:none}}
+@keyframes vircoonPrismSweep{0%{opacity:0;transform:translateX(-95%)}22%{opacity:.66}62%{opacity:.46}100%{opacity:0;transform:translateX(95%)}}
+@keyframes vircoonCrystalMark{
+  0%{opacity:0;transform:translateX(32%) rotateY(-68deg) scale(.62)}
+  26%{opacity:1;transform:translateX(32%) rotateY(0) scale(1.10)}
+  52%{opacity:.89;transform:translateX(26%) rotateY(0) scale(1.05)}
+  81%{opacity:.55;transform:none}
+  100%{opacity:0;transform:none}
+}
+@keyframes vircoonCrystalResolve{
+  0%,16%{opacity:0;transform:translateX(32%) rotateY(-30deg) scale(.77);filter:brightness(1.35)}
+  29%{opacity:.28;transform:translateX(32%) rotateY(0) scale(1.10);filter:brightness(1.12)}
+  56%{opacity:.72;transform:translateX(24%) scale(1.04);filter:brightness(1.05)}
+  100%{opacity:1;transform:none;filter:none}
+}
+@keyframes vircoonCrystalType{0%{opacity:0;clip-path:inset(0 67% 26% 32.6%)}57%{opacity:1;clip-path:inset(0 0 26% 32.6%)}100%{opacity:0;clip-path:inset(0 0 26% 32.6%)}}
+@keyframes vircoonCrystalWord{0%{opacity:0;clip-path:inset(0 67% 26% 32.6%);transform:translateX(2%)}100%{opacity:1;clip-path:inset(0 0 26% 32.6%);transform:none}}
+@keyframes vircoonCrystalReflection{to{background-position:0 50%,center}}
+@keyframes vircoonCrystalSheen{0%{opacity:0;background-position:100% 50%}22%{opacity:.88}69%{opacity:.75}100%{opacity:0;background-position:0 50%}}
+@keyframes vircoonCrystalExit{0%{opacity:1;backdrop-filter:blur(16px) saturate(1.22);-webkit-backdrop-filter:blur(16px) saturate(1.22)}100%{opacity:0;backdrop-filter:blur(0) saturate(1);-webkit-backdrop-filter:blur(0) saturate(1)}}
+@keyframes vircoonCrystalLeave{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.035)}}
+@media(max-width:760px){.vircoon-intro-stage{width:83vw}.vircoon-intro-prism{inset:-30% -8%}}
+
+/* Eight-second edit: the emblem resolves in the exact center, holds its
+   position for two seconds, then continues the existing crystal reveal. */
+html[data-vircoon-intro=playing] .vircoon-intro-orbit{animation-duration:7.02s}
+html[data-vircoon-intro=playing] .vircoon-intro-prism::after{animation-delay:3.27s}
+html[data-vircoon-intro=playing] .vircoon-intro-crystal-mark{animation:vircoonCenteredCrystalMark 5.12s linear both}
+html[data-vircoon-intro=playing] .vircoon-intro-mark{animation:vircoonCenteredMark 4.87s linear both}
+html[data-vircoon-intro=playing] .vircoon-intro-crystal-type{animation-delay:3.22s}
+html[data-vircoon-intro=playing] .vircoon-intro-word{animation-delay:3.82s}
+html[data-vircoon-intro=playing] .vircoon-intro-tag{animation-delay:4.57s}
+html[data-vircoon-intro=playing] .vircoon-intro-sheen{animation-delay:4.97s}
+@keyframes vircoonCenteredCrystalMark{
+  0%{opacity:0;transform:translateX(34%) rotateY(-68deg) scale(.62);animation-timing-function:cubic-bezier(.18,.75,.16,1)}
+  19.53125%,58.59375%{opacity:.87;transform:translateX(34%) rotateY(0) scale(1.10)}
+  70%{opacity:.84;transform:translateX(26%) scale(1.05);animation-timing-function:cubic-bezier(.18,.75,.16,1)}
+  86%{opacity:.55;transform:none}
+  100%{opacity:0;transform:none}
+}
+@keyframes vircoonCenteredMark{
+  0%,10%{opacity:0;transform:translateX(34%) rotateY(-30deg) scale(.77);filter:brightness(1.35);animation-timing-function:cubic-bezier(.18,.71,.17,1)}
+  20.53388%,61.60164%{opacity:.76;transform:translateX(34%) rotateY(0) scale(1.10);filter:brightness(1.08)}
+  73%{opacity:.85;transform:translateX(24%) scale(1.04);filter:brightness(1.05);animation-timing-function:cubic-bezier(.18,.71,.17,1)}
+  100%{opacity:1;transform:none;filter:none}
+}
